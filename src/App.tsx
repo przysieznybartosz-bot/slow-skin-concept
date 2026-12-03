@@ -130,6 +130,9 @@ const SkinSearchPopupModal = lazy(() =>
 const AllArticlesModal = lazy(() =>
   import("./components/AllArticlesModal").then((m) => ({ default: m.AllArticlesModal }))
 );
+const ReferralPopupModal = lazy(() =>
+  import("./components/ReferralPopupModal").then((m) => ({ default: m.ReferralPopupModal }))
+);
 
 const REVIEW_IMAGES: Record<string, string> = {
   "rev-1": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=600&h=800",
@@ -738,6 +741,27 @@ export default function App() {
   const [globalSearchQuery, setGlobalSearchQuery] = useState("");
   const [isSearchPopupOpen, setIsSearchPopupOpen] = useState(false);
   const [isAllArticlesModalOpen, setIsAllArticlesModalOpen] = useState(false);
+  const [isReferralPopupOpen, setIsReferralPopupOpen] = useState(false);
+
+  const handleCloseReferralPopup = useCallback(() => {
+    setIsReferralPopupOpen(false);
+    try {
+      sessionStorage.setItem("slowskin_referral_popup_dismissed", "1");
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    if (activeTab !== "cover") return;
+    try {
+      if (sessionStorage.getItem("slowskin_referral_popup_dismissed") === "1") {
+        return;
+      }
+    } catch {}
+    const timer = window.setTimeout(() => {
+      setIsReferralPopupOpen(true);
+    }, 1500);
+    return () => window.clearTimeout(timer);
+  }, [activeTab]);
   const [copiedArticleId, setCopiedArticleId] = useState<string | null>(null);
   const [userSelectedIndications, setUserSelectedIndications] = useState<Record<string, boolean>>({});
   const [userCheckedContraindications, setUserCheckedContraindications] = useState<Record<string, boolean>>({});
@@ -17103,6 +17127,14 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                   <span>Portal Szkoleniowy B2B</span>
                   <span className="text-luxury-gold">↗</span>
                 </a>
+                <button
+                  type="button"
+                  onClick={() => setIsReferralPopupOpen(true)}
+                  className="text-luxury-dark/95 hover:text-luxury-gold transition-colors flex items-center justify-between font-mono text-[10px] uppercase text-left cursor-pointer pt-1 border-t border-luxury-sand/20"
+                >
+                  <span>Program Poleceń (+10% / 0 zł)</span>
+                  <span className="text-luxury-gold">→</span>
+                </button>
               </div>
             </div>
           </div>
@@ -17747,6 +17779,24 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
               setActiveTab("journal");
               setIsAllArticlesModalOpen(false);
               window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          />
+        </Suspense>
+      )}
+
+      {/* Homepage Referral Program Popup Modal */}
+      {isReferralPopupOpen && (
+        <Suspense fallback={null}>
+          <ReferralPopupModal
+            isOpen={isReferralPopupOpen}
+            onClose={handleCloseReferralPopup}
+            onOpenAccount={() => {
+              setActiveTab("account");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            onOpenBooking={() => {
+              setBookingTreatment(TREATMENTS[0]);
+              setBookingConfirmed(false);
             }}
           />
         </Suspense>
