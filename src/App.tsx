@@ -724,6 +724,14 @@ export default function App() {
     });
   }, [activeTab, legalDoc, selectedTreatment, selectedArticle]);
 
+  useEffect(() => {
+    if (window.location.hash !== "#przed-pierwsza-konsultacja") return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById("przed-pierwsza-konsultacja")?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeTab]);
+
   // Track window scroll to smoothly elevate sticky header
   const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
@@ -5887,6 +5895,30 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
 
                   </div>
                 </div>
+
+                <section id="przed-pierwsza-konsultacja" aria-labelledby="pierwsza-konsultacja-tytul" className="scroll-mt-32 rounded-sm border border-luxury-sand bg-white px-5 py-8 sm:px-8 md:px-12 md:py-12">
+                  <div className="max-w-3xl space-y-3">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-luxury-dark">Nie wiesz, od której konsultacji zacząć?</p>
+                    <h2 id="pierwsza-konsultacja-tytul" className="font-serif text-3xl leading-tight text-luxury-dark md:text-4xl">Co przygotować przed pierwszą konsultacją kosmetologiczną?</h2>
+                    <p className="text-sm leading-relaxed text-luxury-dark md:text-base">Wystarczą trzy krótkie notatki: co chcesz omówić, czego używasz na co dzień i jak Twoja skóra reagowała na ostatnie zmiany w pielęgnacji. Nie musisz samodzielnie wybierać zabiegu ani kupować produktów przed rozmową.</p>
+                  </div>
+                  <ol role="list" className="my-6 grid list-none gap-3 p-0 md:grid-cols-3">
+                    {[
+                      ["Twój cel", "Zapisz jeden główny cel, np. „Chcę uprościć pielęgnację, ale nie wiem, które produkty zostawić”."],
+                      ["Twoje kosmetyki", "Zrób zdjęcia nazw kosmetyków stosowanych rano i wieczorem. Jeśli kojarzysz przybliżony moment zmiany, zanotuj go."],
+                      ["Twoje pytanie", "Zapisz pytanie, na które chcesz dostać odpowiedź, np. „Co zostawić bez zmian i od czego zacząć?”."],
+                    ].map(([label, note], index) => (
+                      <li key={label} className="min-w-0 rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark">
+                        <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-luxury-dark font-mono text-sm text-white">0{index + 1}</span>
+                        <h3 className="mb-2 font-serif text-xl">{label}</h3>
+                        <p className="text-sm leading-relaxed">{note}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="max-w-3xl text-sm leading-relaxed text-luxury-dark">
+                    Jeżeli nie wiesz, która konsultacja pasuje do Twojej sytuacji, <a className="font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href="#how-we-can-help">najpierw poznaj ofertę gabinetu</a>. Przy wyborze kieruj się tym, co chcesz omówić, a nie nazwą zabiegu.
+                  </p>
+                </section>
 
                 {/* Nowa Sekcja: Jak możemy Ci pomóc? i Ścieżka Krok po Kroku (Zoptymalizowana pod SEO) */}
                 <section className="pt-16 pb-8 border-t border-luxury-sand/30 space-y-12" id="how-we-can-help">
