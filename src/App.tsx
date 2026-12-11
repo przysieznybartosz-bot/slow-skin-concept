@@ -725,9 +725,10 @@ export default function App() {
   }, [activeTab, legalDoc, selectedTreatment, selectedArticle]);
 
   useEffect(() => {
-    if (window.location.hash !== "#przed-pierwsza-konsultacja") return;
+    const id = window.location.hash.slice(1);
+    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet") return;
     const frame = window.requestAnimationFrame(() => {
-      document.getElementById("przed-pierwsza-konsultacja")?.scrollIntoView();
+      document.getElementById(id)?.scrollIntoView();
     });
     return () => window.cancelAnimationFrame(frame);
   }, [activeTab]);
@@ -8977,6 +8978,18 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         </div>
                       </div>
                     </div>
+
+                    {selectedTreatment.id === "videokonsultacja" && (
+                      <section id="online-czy-gabinet" aria-labelledby="online-czy-gabinet-tytul" className="order-last col-span-full scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-5 sm:p-8">
+                        <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-luxury-dark">Wybierz formę spotkania</p>
+                        <h2 id="online-czy-gabinet-tytul" className="font-serif text-3xl leading-tight text-luxury-dark">Konsultacja kosmetologiczna online czy w gabinecie?</h2>
+                        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-luxury-dark">Wybierz rozmowę wideo, jeśli chcesz omówić używane kosmetyki i uporządkować codzienną pielęgnację bez dojazdu. Jeżeli zależy Ci na bezpośredniej ocenie skóry podczas spotkania, przyjdź do gabinetu w Jelczu-Laskowicach.</p>
+                        <div className="mt-6 grid gap-3 md:grid-cols-2">
+                          <article className="rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark"><h3 className="mb-2 font-serif text-xl">Online: rozmowa o pielęgnacji</h3><p className="text-sm leading-relaxed">To dobry początek, jeśli masz pytania o swoją rutynę, ale mieszkasz daleko od gabinetu. Podczas rozmowy omówisz kosmetyki, nawyki i plan dalszej pielęgnacji.</p></article>
+                          <article className="rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark"><h3 className="mb-2 font-serif text-xl">W gabinecie: rozmowa i ocena na miejscu</h3><p className="text-sm leading-relaxed">Pierwsza wizyta obejmuje rozmowę i bezpośrednią ocenę skóry. Ewentualny zabieg zależy od jej aktualnej kondycji. Nie musisz wybierać go przed przyjściem.</p><a className="mt-4 inline-block text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href="/pierwsza-wizyta-diagnostyka-skory/">Porównaj z zakresem pierwszej wizyty w gabinecie</a></article>
+                        </div>
+                      </section>
+                    )}
 
                     {/* Gorgeous Editorial Treatment Photo on the details page */}
                     <div className="lg:col-span-4 self-start border border-luxury-sand p-2 bg-white rounded-none shadow-xs">
