@@ -530,10 +530,12 @@ html.wcag-invert .wcag-no-invert {
  * Keep the homepage's distant, bounded editorial panels in the DOM and focus
  * order; allow the browser to postpone their layout and paint off screen.
  * Fallbacks reserve content-box heights measured on the existing design.
- * A visited panel remembers its real size. Links, forms and consent are untouched.
+ * A visited panel remembers its real size. For an explicit fragment target, use
+ * normal layout throughout the homepage to keep native smooth-scroll alignment.
+ * Links, forms and consent are untouched.
  */
 @supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 1px) {
-  #tab-cover :is(#timeline-highlighted, #metamorphosis-before-after, #circadian-ritual-planner, #o-mnie-katarzyna-brzezinska, #customer-reviews-section):not(:target):not(:focus-within):not(:has(:target)) {
+  #tab-cover:not(:has(:target)) :is(#timeline-highlighted, #metamorphosis-before-after, #circadian-ritual-planner, #o-mnie-katarzyna-brzezinska, #customer-reviews-section):not(:focus-within) {
     content-visibility: auto;
     contain-intrinsic-block-size: auto var(--cover-intrinsic-content);
   }
