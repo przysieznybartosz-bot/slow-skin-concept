@@ -6,14 +6,7 @@
  * Integrates all bookings for all treatments directly into the studio calendar.
  */
 
-import { initializeApp, getApps, getApp } from "firebase/app";
-import { 
-  getAuth, 
-  signInWithPopup, 
-  GoogleAuthProvider, 
-  onAuthStateChanged, 
-  User as FirebaseUser 
-} from "firebase/auth";
+import type { User as FirebaseUser } from "firebase/auth";
 import firebaseConfig from "../../firebase-applet-config.json";
 import { 
   DEFAULT_GOOGLE_EVENTS, 
@@ -465,21 +458,25 @@ export async function deleteCalendarBlock(id: string): Promise<boolean> {
   return true;
 }
 
-// Initialize Firebase App & Auth
-let app: any = null;
-let auth: any = null;
-try {
-  app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-  auth = getAuth(app);
-} catch (e) {
-  console.warn("Firebase Auth setup initialization note:", e);
-}
+// Only an explicit legacy auth listener needs the client SDK. The public
+// calendar and the active server-side OAuth flow must not initialize it.
+let calendarFirebaseAuth: Promise<{
+  auth: import("firebase/auth").Auth;
+  onAuthStateChanged: typeof import("firebase/auth").onAuthStateChanged;
+}> | undefined;
 
-const googleProvider = new GoogleAuthProvider();
-googleProvider.addScope("https://www.googleapis.com/auth/calendar.readonly");
-googleProvider.addScope("https://www.googleapis.com/auth/calendar.events");
-googleProvider.addScope("https://www.googleapis.com/auth/userinfo.email");
-googleProvider.addScope("https://www.googleapis.com/auth/userinfo.profile");
+function getCalendarFirebaseAuth() {
+  calendarFirebaseAuth ??= Promise.all([import("firebase/app"), import("firebase/auth")])
+    .then(([firebase, firebaseAuth]) => ({
+      auth: firebaseAuth.getAuth(firebase.getApps().length ? firebase.getApp() : firebase.initializeApp(firebaseConfig)),
+      onAuthStateChanged: firebaseAuth.onAuthStateChanged,
+    }))
+    .catch((error: unknown) => {
+      calendarFirebaseAuth = undefined;
+      throw error;
+    });
+  return calendarFirebaseAuth;
+}
 
 // In-memory token store (Least Privilege & Secure Caching per guidelines)
 let cachedToken: string | null = null;
@@ -522,19 +519,30 @@ export const initCalendarAuth = (
   onAuthSuccess?: (user: FirebaseUser, token: string) => void,
   onAuthFailure?: () => void
 ) => {
-  if (!auth) return () => {};
-  return onAuthStateChanged(auth, async (user: FirebaseUser | null) => {
-    if (user) {
-      if (cachedToken) {
-        if (onAuthSuccess) onAuthSuccess(user, cachedToken);
-      } else if (!isSigningIn) {
+  let active = true;
+  let unsubscribe: (() => void) | undefined;
+  void getCalendarFirebaseAuth().then(({auth, onAuthStateChanged}) => {
+    if (!active) return;
+    unsubscribe = onAuthStateChanged(auth, (user: FirebaseUser | null) => {
+      if (!active) return;
+      if (user) {
+        if (cachedToken) {
+          if (onAuthSuccess) onAuthSuccess(user, cachedToken);
+        } else if (!isSigningIn) {
+          if (onAuthFailure) onAuthFailure();
+        }
+      } else {
+        cachedToken = null;
         if (onAuthFailure) onAuthFailure();
       }
-    } else {
-      cachedToken = null;
-      if (onAuthFailure) onAuthFailure();
-    }
+    });
+  }).catch((error: unknown) => {
+    console.warn("Firebase Auth setup initialization note:", error);
   });
+  return () => {
+    active = false;
+    unsubscribe?.();
+  };
 };
 
 /**

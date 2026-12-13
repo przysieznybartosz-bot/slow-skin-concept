@@ -524,3 +524,57 @@ html.wcag-invert .wcag-no-invert {
 
 
 
+
+
+/*
+ * Keep the homepage's distant, bounded editorial panels in the DOM and focus
+ * order; allow the browser to postpone their layout and paint off screen.
+ * Fallbacks reserve content-box heights measured on the existing design.
+ * A visited panel remembers its real size. For an explicit fragment target, use
+ * normal layout throughout the homepage to keep native smooth-scroll alignment.
+ * Links, forms and consent are untouched.
+ */
+@supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 1px) {
+  #tab-cover:not(:has(:target)) :is(#timeline-highlighted, #metamorphosis-before-after, #circadian-ritual-planner, #o-mnie-katarzyna-brzezinska, #customer-reviews-section):not(:focus-within) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto var(--cover-intrinsic-content);
+  }
+
+  #tab-cover #timeline-highlighted { --cover-intrinsic-content: clamp(1120px, calc(3930px - 630vw), 1730px); }
+  #tab-cover #metamorphosis-before-after { --cover-intrinsic-content: clamp(1930px, calc(5180px - 725vw), 2580px); }
+  #tab-cover #circadian-ritual-planner { --cover-intrinsic-content: clamp(2530px, calc(10400px - 1470vw), 5400px); }
+  #tab-cover #o-mnie-katarzyna-brzezinska { --cover-intrinsic-content: clamp(1760px, calc(3760px - 390vw), 2270px); }
+  #tab-cover #customer-reviews-section { --cover-intrinsic-content: clamp(4320px, calc(10160px - 1120vw), 6270px); }
+
+  @media (min-width: 640px) {
+    #tab-cover #timeline-highlighted { --cover-intrinsic-content: 1080px; }
+    #tab-cover #metamorphosis-before-after { --cover-intrinsic-content: 1920px; }
+    #tab-cover #circadian-ritual-planner { --cover-intrinsic-content: 2520px; }
+    #tab-cover #o-mnie-katarzyna-brzezinska { --cover-intrinsic-content: 1790px; }
+    #tab-cover #customer-reviews-section { --cover-intrinsic-content: 4340px; }
+  }
+
+  @media (min-width: 768px) {
+    #tab-cover #timeline-highlighted { --cover-intrinsic-content: 625px; }
+    #tab-cover #metamorphosis-before-after { --cover-intrinsic-content: 1985px; }
+    #tab-cover #circadian-ritual-planner { --cover-intrinsic-content: 2540px; }
+    #tab-cover #o-mnie-katarzyna-brzezinska { --cover-intrinsic-content: 1750px; }
+    #tab-cover #customer-reviews-section { --cover-intrinsic-content: 3200px; }
+  }
+
+  @media (min-width: 1024px) {
+    #tab-cover #timeline-highlighted { --cover-intrinsic-content: 655px; }
+    #tab-cover #metamorphosis-before-after { --cover-intrinsic-content: 1255px; }
+    #tab-cover #circadian-ritual-planner { --cover-intrinsic-content: 1790px; }
+    #tab-cover #o-mnie-katarzyna-brzezinska { --cover-intrinsic-content: 1150px; }
+    #tab-cover #customer-reviews-section { --cover-intrinsic-content: 2460px; }
+  }
+
+  @media (min-width: 1280px) {
+    #tab-cover #timeline-highlighted { --cover-intrinsic-content: 615px; }
+    #tab-cover #metamorphosis-before-after { --cover-intrinsic-content: 1185px; }
+    #tab-cover #circadian-ritual-planner { --cover-intrinsic-content: 1620px; }
+    #tab-cover #o-mnie-katarzyna-brzezinska { --cover-intrinsic-content: 965px; }
+    #tab-cover #customer-reviews-section { --cover-intrinsic-content: 2415px; }
+  }
+}

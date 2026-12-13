@@ -6,6 +6,24 @@ import './index.css';
 
 const rootEl = document.getElementById('root');
 
+// Native fragment scroll can use an offscreen panel's reserved size before
+// :target switches the homepage back to normal layout. Resolve only the five
+// deferred panels again after that style/layout change; leave other links alone.
+const deferredHomeSections = '#timeline-highlighted, #metamorphosis-before-after, #circadian-ritual-planner, #o-mnie-katarzyna-brzezinska, #customer-reviews-section';
+window.addEventListener('hashchange', () => {
+  if (window.location.pathname !== '/' || !window.location.hash) return;
+  const hash = window.location.hash;
+  let id: string;
+  try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target?.closest(deferredHomeSections) || !target.closest('#tab-cover')) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (window.location.hash === hash && target.isConnected) {
+      target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }));
+});
+
 if (rootEl) {
   try {
     const root = createRoot(rootEl);
