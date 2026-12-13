@@ -726,7 +726,7 @@ export default function App() {
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet") return;
+    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== "przygotowanie-do-wideokonsultacji") return;
     const frame = window.requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView();
     });
@@ -8988,6 +8988,19 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                           <article className="rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark"><h3 className="mb-2 font-serif text-xl">Online: rozmowa o pielęgnacji</h3><p className="text-sm leading-relaxed">To dobry początek, jeśli masz pytania o swoją rutynę, ale mieszkasz daleko od gabinetu. Podczas rozmowy omówisz kosmetyki, nawyki i plan dalszej pielęgnacji.</p></article>
                           <article className="rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark"><h3 className="mb-2 font-serif text-xl">W gabinecie: rozmowa i ocena na miejscu</h3><p className="text-sm leading-relaxed">Pierwsza wizyta obejmuje rozmowę i bezpośrednią ocenę skóry. Ewentualny zabieg zależy od jej aktualnej kondycji. Nie musisz wybierać go przed przyjściem.</p><a className="mt-4 inline-block text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href="/pierwsza-wizyta-diagnostyka-skory/">Porównaj z zakresem pierwszej wizyty w gabinecie</a></article>
                         </div>
+                      </section>
+                    )}
+
+                    {selectedTreatment.id === "videokonsultacja" && (
+                      <section id="przygotowanie-do-wideokonsultacji" aria-labelledby="przygotowanie-do-wideokonsultacji-tytul" className="order-last col-span-full scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-5 sm:p-8">
+                        <h2 id="przygotowanie-do-wideokonsultacji-tytul" className="font-serif text-3xl leading-tight text-luxury-dark">Jak przygotować połączenie i miejsce do wideokonsultacji?</h2>
+                        <ul className="mt-4 max-w-3xl list-disc space-y-2 pl-5 text-sm leading-relaxed text-luxury-dark">
+                          <li>Do wideorozmowy wybierz miejsce, gdzie możesz spokojnie i prywatnie porozmawiać.</li>
+                          <li>Sprawdź kamerę, mikrofon i połączenie.</li>
+                          <li>Jeśli kamera ma pokazać szczegóły, ustaw światło przed sobą, nie za plecami, i wyłącz filtr wygładzający obraz.</li>
+                          <li>Zdjęcia przesyłaj tylko na prośbę gabinetu wskazaną przez niego drogą.</li>
+                        </ul>
+                        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-luxury-dark"><strong>Przykład:</strong> jeśli musisz rozmawiać z pracy i nie masz miejsca zapewniającego prywatność, samo dobre połączenie nie wystarczy. Przenieś rozmowę na spokojniejszą porę albo zapytaj o konsultację w gabinecie. Jeśli jeszcze zastanawiasz się nad formą rozmowy, sprawdź <a className="font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href="#online-czy-gabinet">kiedy wybrać konsultację online, a kiedy gabinet</a>.</p>
                       </section>
                     )}
 
