@@ -724,6 +724,15 @@ export default function App() {
     });
   }, [activeTab, legalDoc, selectedTreatment, selectedArticle]);
 
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet") return;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [activeTab]);
+
   // Track window scroll to smoothly elevate sticky header
   const [isScrolled, setIsScrolled] = useState(false);
   useEffect(() => {
@@ -5888,6 +5897,30 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                   </div>
                 </div>
 
+                <section id="przed-pierwsza-konsultacja" aria-labelledby="pierwsza-konsultacja-tytul" className="scroll-mt-32 rounded-sm border border-luxury-sand bg-white px-5 py-8 sm:px-8 md:px-12 md:py-12">
+                  <div className="max-w-3xl space-y-3">
+                    <p className="font-mono text-xs font-semibold uppercase tracking-widest text-luxury-dark">Nie wiesz, od której konsultacji zacząć?</p>
+                    <h2 id="pierwsza-konsultacja-tytul" className="font-serif text-3xl leading-tight text-luxury-dark md:text-4xl">Co przygotować przed pierwszą konsultacją kosmetologiczną?</h2>
+                    <p className="text-sm leading-relaxed text-luxury-dark md:text-base">Wystarczą trzy krótkie notatki: co chcesz omówić, czego używasz na co dzień i jak Twoja skóra reagowała na ostatnie zmiany w pielęgnacji. Nie musisz samodzielnie wybierać zabiegu ani kupować produktów przed rozmową.</p>
+                  </div>
+                  <ol role="list" className="my-6 grid list-none gap-3 p-0 md:grid-cols-3">
+                    {[
+                      ["Twój cel", "Zapisz jeden główny cel, np. „Chcę uprościć pielęgnację, ale nie wiem, które produkty zostawić”."],
+                      ["Twoje kosmetyki", "Zrób zdjęcia nazw kosmetyków stosowanych rano i wieczorem. Jeśli kojarzysz przybliżony moment zmiany, zanotuj go."],
+                      ["Twoje pytanie", "Zapisz pytanie, na które chcesz dostać odpowiedź, np. „Co zostawić bez zmian i od czego zacząć?”."],
+                    ].map(([label, note], index) => (
+                      <li key={label} className="min-w-0 rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark">
+                        <span className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-luxury-dark font-mono text-sm text-white">0{index + 1}</span>
+                        <h3 className="mb-2 font-serif text-xl">{label}</h3>
+                        <p className="text-sm leading-relaxed">{note}</p>
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="max-w-3xl text-sm leading-relaxed text-luxury-dark">
+                    Jeżeli nie wiesz, która konsultacja pasuje do Twojej sytuacji, <a className="font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href="#how-we-can-help">najpierw poznaj ofertę gabinetu</a>. Przy wyborze kieruj się tym, co chcesz omówić, a nie nazwą zabiegu.
+                  </p>
+                </section>
+
                 {/* Nowa Sekcja: Jak możemy Ci pomóc? i Ścieżka Krok po Kroku (Zoptymalizowana pod SEO) */}
                 <section className="pt-16 pb-8 border-t border-luxury-sand/30 space-y-12" id="how-we-can-help">
                   <div className="text-center max-w-2xl mx-auto space-y-3">
@@ -8945,6 +8978,18 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         </div>
                       </div>
                     </div>
+
+                    {selectedTreatment.id === "videokonsultacja" && (
+                      <section id="online-czy-gabinet" aria-labelledby="online-czy-gabinet-tytul" className="order-last col-span-full scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-5 sm:p-8">
+                        <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-luxury-dark">Wybierz formę spotkania</p>
+                        <h2 id="online-czy-gabinet-tytul" className="font-serif text-3xl leading-tight text-luxury-dark">Konsultacja kosmetologiczna online czy w gabinecie?</h2>
+                        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-luxury-dark">Wybierz rozmowę wideo, jeśli chcesz omówić używane kosmetyki i uporządkować codzienną pielęgnację bez dojazdu. Jeżeli zależy Ci na bezpośredniej ocenie skóry podczas spotkania, przyjdź do gabinetu w Jelczu-Laskowicach.</p>
+                        <div className="mt-6 grid gap-3 md:grid-cols-2">
+                          <article className="rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark"><h3 className="mb-2 font-serif text-xl">Online: rozmowa o pielęgnacji</h3><p className="text-sm leading-relaxed">To dobry początek, jeśli masz pytania o swoją rutynę, ale mieszkasz daleko od gabinetu. Podczas rozmowy omówisz kosmetyki, nawyki i plan dalszej pielęgnacji.</p></article>
+                          <article className="rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark"><h3 className="mb-2 font-serif text-xl">W gabinecie: rozmowa i ocena na miejscu</h3><p className="text-sm leading-relaxed">Pierwsza wizyta obejmuje rozmowę i bezpośrednią ocenę skóry. Ewentualny zabieg zależy od jej aktualnej kondycji. Nie musisz wybierać go przed przyjściem.</p><a className="mt-4 inline-block text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href="/pierwsza-wizyta-diagnostyka-skory/">Porównaj z zakresem pierwszej wizyty w gabinecie</a></article>
+                        </div>
+                      </section>
+                    )}
 
                     {/* Gorgeous Editorial Treatment Photo on the details page */}
                     <div className="lg:col-span-4 self-start border border-luxury-sand p-2 bg-white rounded-none shadow-xs">
