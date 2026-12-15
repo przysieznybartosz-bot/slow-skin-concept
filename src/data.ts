@@ -68,7 +68,7 @@ export const TREATMENTS: Treatment[] = [
     price: "400 PLN — 600 PLN",
     description: "Pierwsza wizyta zaczyna się od poznania Twojej skóry. Rozmawiamy o jej potrzebach, codziennej pielęgnacji i wcześniejszych zabiegach. Oceniam jej aktualną kondycję, nawilżenie, reaktywność oraz stan bariery naskórkowej.\n\nNa tej podstawie dobieram odpowiednie postępowanie gabinetowe. Jeśli kondycja skóry na to pozwala, wizyta obejmuje również delikatny zabieg oczyszczający i przygotowujący do dalszej pracy.\n\nOtrzymujesz indywidualne zalecenia pielęgnacyjne i plan kolejnych kroków, dopasowany do potrzeb oraz tolerancji Twojej skóry.",
     focus: "Ocena potrzeb skóry, łagodne oczyszczenie, wsparcie bariery naskórkowej, określenie punktu wyjścia do pielęgnacji",
-    image: "/assets/aistudio/Kobiety_z_kosmetykami_na_jasnym_tle_-_lekkie_d742efcc.webp",
+    image: "/assets/aistudio/skin-readiness-pierwsza-wizyta_cd911062.webp",
     indications: [
       "Rozpoczynanie terapii w Slow Skin Concept",
       "Brak pewności, jakiego zabiegu aktualnie potrzebuje skóra",
@@ -179,7 +179,7 @@ export const TREATMENTS: Treatment[] = [
     price: "380 PLN — 480 PLN, zależnie od zakresu zabiegu",
     description: "Acne Balance 25+ Therapy została stworzona dla skóry dorosłej, w której zaskórniki, grudki i nadmierne wydzielanie sebum mogą współistnieć z odwodnieniem, reaktywnością, przebarwieniami oraz pierwszymi oznakami starzenia. Skóra po 25. roku życia wymaga innego podejścia niż skóra nastoletnia — intensywne przesuszanie osłabia barierę oraz zmniejsza tolerancję pielęgnacji. Dlatego zabieg łączy działania ukierunkowane na niedoskonałości z jednoczesnym wsparciem nawodnienia, bariery i procesów odnowy. Przebieg wizyty wynika z indywidualnej oceny skóry i uwzględnia stres, styl życia oraz dotychczasową pielęgnację.",
     focus: "Kierunek działania: NIEDOSKONAŁOŚCI • BARIERA • SEBUM • PRZEBARWIENIA • Terapia skóry dorosłej 25+",
-    image: "/adult-acne-therapy.webp",
+    image: "/assets/aistudio/acne-balance-25-plus-therapy_d9a80b62.webp",
     indications: [
       "Niedoskonałości pojawiające się lub utrzymujące po 25. roku życia",
       "Grudki, krostki i zaskórniki, szczególnie w dolnej części twarzy (strefa żuchwy i brody)",
@@ -341,7 +341,7 @@ export const TREATMENTS: Treatment[] = [
     price: "400 PLN — 550 PLN, zależnie od zakresu zabiegu",
     description: "Pigment Balance Therapy to indywidualnie projektowana terapia dla skóry z przebarwieniami posłonecznymi, pozapalnymi, melasmą oraz nierównomiernym kolorytem. Przebarwienie nie jest wyłącznie zmianą widoczną na powierzchni — na jego powstawanie i utrwalanie wpływają promieniowanie UV, stan zapalny, reaktywność skóry, hormony, temperatura, urazy oraz niewłaściwie dobrana pielęgnacja.\n\nDlatego terapia rozpoczyna się od rozpoznania rodzaju przebarwienia, kondycji bariery i czynników mogących podtrzymywać problem. Dopiero na tej podstawie dobierane są substancje biologicznie aktywne, technologia, intensywność i kolejność działań.\n\nCelem jest bezpieczne rozjaśnienie zmian barwnikowych, wyrównanie kolorytu i przywrócenie skórze świeżości bez wywoływania stanu zapalnego.",
     focus: "Kierunek działania: PRZEBARWIENIA • KOLORYT • ODNOWA • OCHRONA • Bezpieczna terapia bez stanu zapalnego",
-    image: "/pigment-balance-therapy.webp",
+    image: "/assets/aistudio/pigment-balance-therapy_a6d109b2.webp",
     indications: [
       "Przebarwienia posłoneczne",
       "Przebarwienia pozapalne po niedoskonałościach (PIH)",
@@ -397,7 +397,7 @@ export const TREATMENTS: Treatment[] = [
     price: "500 PLN — 750 PLN, zależnie od dobranej metody i zakresu zabiegu",
     description: "Skin Remodeling Therapy to wieloetapowy program zabiegowy dla skóry, która traci jędrność, elastyczność i wyraźny kontur. Nie opiera się na jednej technologii ani gotowym schemacie. Jego przebieg projektowany jest na podstawie indywidualnej oceny kondycji tkanek oraz gotowości skóry do określonego rodzaju bodźców. W zależności od potrzeb dobierane są metody oddziałujące na różne poziomy — od pracy manualnej i neuromięśniowej, przez technologie nieinwazyjne, aż po intensywniejsze zabiegi ujędrniające. Znaczenie ma nie liczba zastosowanych metod, lecz ich właściwa kolejność, intensywność i czas potrzebny skórze na odpoczynek. Skin Remodeling Therapy nie oznacza zastosowania najsilniejszego urządzenia — oznacza wybór takiego wsparcia, na jakie skóra jest w danym momencie gotowa.",
     focus: "Kierunek działania: JĘDRNOŚĆ • GĘSTOŚĆ • OWAL • REGENERACJA • Przebudowa tkanek na odpowiednim poziomie biologicznym",
-    image: "/skin-remodeling-therapy.webp",
+    image: "/assets/aistudio/skin-remodeling-therapy_47a436d7.webp",
     indications: [
       "Utrata jędrności, elastyczności i gęstości skóry",
       "Zmiana owalu twarzy i opadanie tkanek",
@@ -498,7 +498,7 @@ export const TREATMENTS: Treatment[] = [
     price: "400 PLN — 500 PLN, zależnie od zakresu zabiegu",
     description: "Healthy Glow Therapy to indywidualnie komponowany zabieg dla skóry, która utraciła świeżość, równomierny koloryt i naturalny blask. Łączy delikatne odświeżenie powierzchni naskórka z intensywnym nawilżeniem, ochroną antyoksydacyjną i zastosowaniem substancji biologicznie aktywnych dobranych do aktualnej kondycji skóry. To nie jest jeden zabieg bankietowy wykonywany według gotowego schematu. Innego wsparcia może potrzebować skóra odwodniona i przeciążona pielęgnacją, a innego skóra z nierównym kolorytem, oznakami stresu oksydacyjnego lub spowolnioną odnową naskórka. Healthy Glow Therapy nie maskuje skóry efektem powierzchownego rozświetlenia — łączy biologicznie uzasadnione składniki i indywidualnie dobraną technologię, aby wspierać jej nawodnienie, odnowę i naturalny blask.",
     focus: "Kierunek działania: NAWODNIENIE • ROZŚWIETLENIE • ANTYOKSYDACJA • REWITALIZACJA",
-    image: "/healthy-glow-therapy.webp",
+    image: "/assets/aistudio/healthy-glow-therapy_3e0e2a87.webp",
     indications: [
       "Skóra wygląda na szarą, zmęczoną i pozbawioną blasku",
       "Jest odwodniona, szorstka lub ma nierówną powierzchnię",
@@ -615,7 +615,7 @@ export const TREATMENTS: Treatment[] = [
     price: "450 PLN",
     description: "Autorski rytuał rewitalizacji skóry, łączący łagodne wygładzenie naskórka, odżywczy kwas bursztynowy, relaksujący masaż modelujący oraz kojącą maskę pod światłem LED. Pomaga przywrócić cerze energię, promienny blask i aksamitną gładkość.",
     focus: "Rewitalizacja cery, wygładzenie, naturalny blask i odprężenie",
-    image: "/amber-regeneration.webp",
+    image: "/assets/aistudio/regeneracja-kwasem-bursztynowym_24c17bc0.webp",
     indications: [
       "Skóra zmęczona, szara, pozbawiona blasku",
       "Pierwsze oznaki utraty jędrności i elastyczności",
@@ -1058,7 +1058,7 @@ export const TREATMENTS: Treatment[] = [
     price: "320 PLN — 420 PLN (Twarz, Szyja, Dekolt)",
     description: "Łagodny, wieloetapowy zabieg hydropeelingu przeznaczony dla cery zanieczyszczonej, matowej, łojotokowej lub narażonej na stres miejski i smog. Łączy przepływ aktywnej wody nasyconej cząsteczkowym wodorem z kontrolowanym podciśnieniem, dzięki czemu skutecznie usuwa nadmiar utlenionego sebum, zrogowaciałe komórki i zanieczyszczenia z ujść mieszków włosowych bez naruszania bariery lipidowej naskórka. W Slow Skin Concept zabieg ma odciążyć skórę, a nie agresywnie ją wyjaławiać – procedurę uzupełnia spersonalizowany koncentrat pielęgnacyjny, sonoforeza i kompres wyciszający.",
     focus: "Woda nasycona wodorem, kontrolowane podciśnienie, odciążenie porów, brak przesuszenia, ochrona bariery lipidowej",
-    image: "/oczyszczanie-wodorowe.webp",
+    image: "/assets/aistudio/oczyszczanie-wodorowe_138a9aa1.webp",
     indications: [
       "Skóra zanieczyszczona, z tendencją do powstawania zaskórników i rozszerzonych porów",
       "Cera przetłuszczająca się, łojotokowa z widocznym nadmiarem utlenionego sebum",
@@ -1211,7 +1211,7 @@ export const TREATMENTS: Treatment[] = [
     price: "400 PLN — 500 PLN (Pakiety 3 zabiegów od 1080 PLN)",
     description: "Nieinwazyjna metoda wspomagająca przenikanie odpowiednio dobranych substancji aktywnych bez naruszania ciągłości naskórka. Wykorzystuje kontrolowane impulsy elektryczne (elektroporację), które czasowo zwiększają przepuszczalność powierzchownych struktur skóry i ułatwiają transport składników. Podczas wizyty dobierana jest unikalna baza oraz koncentraty aktywne dermaviduals® tworzone bezpośrednio przy klientce po rzetelnej analizie bariery, nawodnienia i reaktywności.",
     focus: "Elektroporacja bezigłowa, koncentraty dermaviduals®, brak nakłuwania, zero rekonwalescencji, odbudowa bariery",
-    image: "/mezoterapia-beziglowa.webp",
+    image: "/assets/aistudio/mezoterapia-beziglowa_8877863f.webp",
     indications: [
       "Odwodnienie i uczucie ściągnięcia, szorstkości lub dyskomfortu naskórka",
       "Utrata świeżości, szary koloryt i brak naturalnego blasku",
@@ -1941,7 +1941,7 @@ export const TREATMENTS: Treatment[] = [
     price: "300 PLN — 380 PLN",
     description: "Wyjątkowo bezpieczna odmiana mikrodermabrazji, w której czynnikiem złuszczającym jest strumień rozproszonych kropelek soli fizjologicznej podawany pod ciśnieniem sprężonego tlenu. Bezinwazyjnie usuwa zrogowaciały naskórek, dotlenia komórki, obniża temperaturę tkanek i koi stany zapalne.",
     focus: "Dotlenienie naskórka, bezdotykowe złuszczanie, ukojenie rumienia",
-    image: "/oxybrasion.webp",
+    image: "/assets/aistudio/oxybrazja-tlenowa_5ee24716.webp",
     indications: [
       "Skóra wrażliwa, naczynkowa, skłonna do podrażnień i rumienia",
       "Skóra szara, niedotleniona, potrzebująca świeżości",
