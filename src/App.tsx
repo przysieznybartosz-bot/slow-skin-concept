@@ -628,7 +628,7 @@ export default function App() {
     }
     // Automatyczna synchronizacja ze zdjęciami z sekcji "Jak możemy Ci pomóc":
     if (treatment.id === "skin-readiness") {
-      return customTreatmentImages["skin-readiness"] || "/assets/aistudio/skin-readiness-pierwsza-wizyta_cd911062.webp" || treatment.image;
+      return customTreatmentImages["skin-readiness"] || "/assets/aistudio/skin-readiness-pierwsza-wizyta-4x3.webp" || treatment.image;
     }
     if (treatment.id === "videokonsultacja") {
       return customTreatmentImages["videokonsultacja"] || "/assets/aistudio/Blondynka_pisz_ca_w_notatniku_-_lekkie_c8f36364.webp" || treatment.image;
@@ -643,7 +643,7 @@ export default function App() {
       return customTreatmentImages["how_help_neurolifting"] || "/how_help_neurolifting.webp" || treatment.image;
     }
     if (treatment.id === "skin-remodeling-therapy") {
-      return customTreatmentImages["skin-remodeling-therapy"] || "/assets/aistudio/skin-remodeling-therapy_47a436d7.webp" || treatment.image;
+      return customTreatmentImages["skin-remodeling-therapy"] || "/assets/aistudio/skin-remodeling-therapy-4x3.webp" || treatment.image;
     }
     if (treatment.id === "epigenetic-aging") {
       return customTreatmentImages["epigenetic-aging"] || customTreatmentImages["how_help_meso_remodeling"] || "/how_help_meso_remodeling.webp" || treatment.image;

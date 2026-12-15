@@ -409,11 +409,11 @@ export const FacialTreatmentsPage: React.FC<FacialTreatmentsPageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 relative group overflow-hidden rounded-none border border-luxury-sand shadow-sm self-start">
             <img 
-              src="/assets/aistudio/skin-readiness-pierwsza-wizyta_cd911062.webp" 
+              src="/assets/aistudio/skin-readiness-pierwsza-wizyta-4x3.webp" 
               alt="Diagnoza biologiczna i konsultacja Skin Readiness"
               loading="lazy"
               decoding="async"
-              className="w-full h-auto max-h-[380px] object-cover object-center group-hover:scale-102 transition-transform duration-700"
+              className="w-full aspect-[4/3] object-cover object-center group-hover:scale-102 transition-transform duration-700"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
             <div className="absolute bottom-3 left-3 right-3 text-white space-y-0.5 pointer-events-none">
