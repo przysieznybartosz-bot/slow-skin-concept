@@ -1,3 +1,4 @@
+import {offer26} from '../sw26';
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { 
@@ -70,6 +71,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ treatment, onClose }
   const durationMin = treatment ? parseTreatmentDuration(treatment.duration) : 75;
 
   const [clientName, setClientName] = useState("");
+  const [swCode, setSwCode]=useState("");
   const [clientEmail, setClientEmail] = useState("");
   const [clientPhone, setClientPhone] = useState("");
   
@@ -227,6 +229,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({ treatment, onClose }
 
   if (!treatment) return null;
 
+  const swInfo=isOnline?'':offer26(treatment.title);
+  const swActive=swInfo&&Date.now()>=Date.parse("2026-12-17T00:00:00+01:00")&&Date.now()<Date.parse("2027-01-01T00:00:00+01:00");
+  const sw=swActive?swCode.trim():"";
   const currentSelectedSlot = slotsData?.slots.find(s => s.time === selectedTime);
   const slotEndTime = currentSelectedSlot?.endTime || (() => {
     const [h, m] = selectedTime.split(":").map(Number);
@@ -240,7 +245,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ treatment, onClose }
     title: treatment.title,
     treatmentName: treatment.title,
     durationMinutes: durationMin,
-    price: treatment.price,
+    price: sw?swInfo:treatment.price,
     clientName: clientName || "Gość Slow Skin",
     clientPhone: clientPhone || "+48",
     clientEmail: clientEmail || "kontakt@slowskinconcept.pl",
@@ -261,7 +266,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ treatment, onClose }
       const res = await fetch("/api/calendar/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({...data,...(sw?{swCode:sw}:{})}),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) {
@@ -290,6 +295,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ treatment, onClose }
       setSyncError("Prosimy o podanie imienia, nazwiska oraz numeru telefonu.");
       return;
     }
+    if(sw&&(!clientEmail.trim()||selectedDate>'2027-01-31')){setSyncError('Podaj e-mail z zaproszenia i wybierz termin do 31 stycznia 2027.');return;}
     if (!selectedTime) {
       setSyncError("Prosimy o wybranie dogodnej godziny z listy dostępnych slotów.");
       return;
@@ -894,6 +900,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({ treatment, onClose }
                         />
                       </div>
                     </div>
+                    {swActive&&<div className="p-3 bg-white text-xs text-luxury-dark">
+                    <label>Kod z zaproszenia (opcjonalnie)
+                    <input className="w-full border p-2" placeholder="SW26-…" autoComplete="off" maxLength={40} value={swCode} onChange={e=>setSwCode(e.target.value.toUpperCase())}/></label>
+                    {sw&&<p className="py-2" role="status">{swInfo} Podaj e-mail z zaproszenia. Kod sprawdzimy przy rezerwacji.</p>}
+                    <a className="underline" target="_blank" rel="noopener noreferrer" href="https://slow-skin.shop/regulamin/swieta-2026">Warunki świątecznej oferty</a>
+                    </div>}
 
                     <div>
                       <label className="font-mono text-[9px] text-luxury-dark/95 uppercase tracking-widest block mb-1 font-semibold">
@@ -1025,7 +1037,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ treatment, onClose }
                   Dziękujemy, {clientName.split(" ")[0]}
                 </h3>
                 <p className="text-xs text-luxury-dark/95 max-w-md mx-auto leading-relaxed font-sans">
-                  Termin na <strong className="text-luxury-dark">{treatment.title}</strong> został zablokowany na dzień <span className="font-mono font-bold text-luxury-dark">{selectedDate}</span> w godzinach <span className="font-mono font-bold text-luxury-gold">{selectedTime} — {slotEndTime}</span> ({durationMin} min).
+                  {sw&&<strong className="block">Rabat zarezerwowany. {swInfo}</strong>} Termin na <strong className="text-luxury-dark">{treatment.title}</strong> został zablokowany na dzień <span className="font-mono font-bold text-luxury-dark">{selectedDate}</span> w godzinach <span className="font-mono font-bold text-luxury-gold">{selectedTime} — {slotEndTime}</span> ({durationMin} min).
                 </p>
               </div>
 

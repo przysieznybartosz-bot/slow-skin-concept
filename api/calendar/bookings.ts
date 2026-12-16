@@ -1,3 +1,5 @@
+import {randomUUID} from 'node:crypto';
+import {offer26} from '../../src/sw26.js';
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { executeBookingWorkflow } from "../../src/server/bookingWorkflow.js";
 
@@ -44,11 +46,29 @@ export default async function handler(req: IncomingMessage | any, res: ServerRes
       const idempotencyKey =
         (req.headers?.["idempotency-key"] as string) || data.idempotencyKey;
 
+      const code=typeof data.swCode==='string'?data.swCode.trim():'';
+      const note=offer26(data.treatmentName);
+      const ref=randomUUID();
+      async function bridge(action:string,booking?:string){
+        const res=await fetch('https://slow-skin.shop/api/sw26',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+process.env.SW26_BRIDGE},body:JSON.stringify({action,code,ref,booking,day:data.dateStr,email:String(data.clientEmail||'').trim(),note}),signal:AbortSignal.timeout(6000)});
+        return res.ok&&(await res.json()).ok===true;
+      }
+      delete data.swCode;
+      if(code){
+        if(!note||data.isOnlineConsultation||!process.env.SW26_BRIDGE||!await bridge('hold').catch(()=>false))return sendJson(res,409,{success:false,error:'Nie udało się potwierdzić rabatu. Sprawdź kod, e-mail z zaproszenia i datę do 31 stycznia lub skontaktuj się z recepcją.'});
+        data.price=note;
+        data.idempotencyKey=ref;
+      }
       const result = await executeBookingWorkflow({
         ...data,
-        idempotencyKey,
+        idempotencyKey: code?ref:idempotencyKey,
       });
 
+      if(code){
+        if(result.bookingId)await bridge('confirm',result.bookingId).catch(()=>false);
+        else if(!result.success)await bridge('release').catch(()=>false);
+        if(!result.success&&result.bookingId)return sendJson(res,502,{success:false,error:'Zgłoszenie i rabat są zapisane. Recepcja musi potwierdzić termin. Zadzwoń pod numer 793 088 854.'});
+      }
       if (!result.success) {
         return sendJson(res, result.statusCode, {
           success: false,
