@@ -1,3 +1,4 @@
+import { skinReadinessVariantMeta } from "../components/SkinReadinessVariants";
 /**
  * SEO & History API Router for Slow Skin Concept
  * Manages clean canonical URLs, Googlebot crawlability, browser history (pushState/popstate),
@@ -495,6 +496,7 @@ export function updateSeoTags(
 
   // Override if custom passed
   if (custom?.title) pageTitle = custom.title;
+  if (state.treatmentSlug === "skin-readiness") pageDesc = skinReadinessVariantMeta;
   if (custom?.description) pageDesc = custom.description;
   if (custom?.image) ogImage = custom.image;
 

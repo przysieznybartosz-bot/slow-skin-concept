@@ -6,6 +6,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/zabiegi/skin-readiness",
+      "destination": "/zabiegi/skin-readiness.html"
+    },
+    {
       "source": "/polityka-prywatnosci",
       "destination": "/index.html"
     },
