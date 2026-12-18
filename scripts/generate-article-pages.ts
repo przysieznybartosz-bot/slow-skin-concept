@@ -1,6 +1,9 @@
 import fs from "fs";
 import path from "path";
-import { ARTICLES } from "../src/data";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ARTICLES, TREATMENTS } from "../src/data";
+import { SkinReadinessVariants, skinReadinessVariantMeta } from "../src/components/SkinReadinessVariants";
 
 const SITE_ORIGIN = "https://slow-skin-concept.pl";
 
@@ -89,6 +92,26 @@ function main() {
   const baseHtml = fs.readFileSync(baseIndexPath, "utf-8");
   const outDir = path.join(distDir, "artykuly");
   fs.mkdirSync(outDir, { recursive: true });
+
+  const skinReadiness = TREATMENTS.find(t => t.id === "skin-readiness");
+  if (!skinReadiness) throw new Error("Cannot generate the Skin Readiness route.");
+  const treatmentCanonical = SITE_ORIGIN+"/zabiegi/skin-readiness";
+  const treatmentTitle = skinReadiness.title+" — Monografia Zabiegu | Slow Skin Concept Jelcz-Laskowice";
+  const fallback = '<main class="mx-auto max-w-4xl space-y-5 px-4 py-8"><h1 class="font-serif text-4xl">'+escapeHtmlText(skinReadiness.title)+'</h1><p>'+escapeHtmlText(skinReadiness.description)+'</p>'+renderToStaticMarkup(createElement(SkinReadinessVariants))+'</main>';
+  if (!baseHtml.includes('<div id="root"></div>')) throw new Error("Cannot find the static route fallback slot.");
+  let treatmentHtml = baseHtml.replace('<div id="root"></div>', '<div id="root">'+fallback+'</div>')
+    .replace(/<title>[\s\S]*?<\/title>/i, '<title>'+escapeHtmlText(treatmentTitle)+'</title>')
+    .replace(/(<link\s+rel="canonical"\s+id="canonical-url"\s+href=")[^"]*("\s*\/?>)/i, '$1'+escapeHtmlAttr(treatmentCanonical)+'$2');
+  treatmentHtml = replaceMetaName(treatmentHtml, "description", skinReadinessVariantMeta);
+  treatmentHtml = replaceMetaProperty(treatmentHtml, "og:url", treatmentCanonical);
+  treatmentHtml = replaceMetaProperty(treatmentHtml, "og:title", treatmentTitle);
+  treatmentHtml = replaceMetaProperty(treatmentHtml, "og:description", skinReadinessVariantMeta);
+  treatmentHtml = replaceMetaName(treatmentHtml, "twitter:url", treatmentCanonical);
+  treatmentHtml = replaceMetaName(treatmentHtml, "twitter:title", treatmentTitle);
+  treatmentHtml = replaceMetaName(treatmentHtml, "twitter:description", skinReadinessVariantMeta);
+  if (!treatmentHtml.includes('id="canonical-url" href="'+treatmentCanonical+'"')) throw new Error("The generated route has no correct canonical.");
+  fs.mkdirSync(path.join(distDir, "zabiegi"), {recursive: true});
+  fs.writeFileSync(path.join(distDir, "zabiegi", "skin-readiness.html"), treatmentHtml, "utf-8");
 
   for (const article of ARTICLES) {
     const canonicalUrl = `${SITE_ORIGIN}/artykuly/${article.id}`;

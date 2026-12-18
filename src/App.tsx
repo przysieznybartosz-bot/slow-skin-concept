@@ -99,6 +99,8 @@ import { NewsletterSection } from "./components/NewsletterSection";
 import { DiagnosticAnswers, DiagnosticReport, Treatment, MagazineArticle, Review } from "./types";
 import { safeStorage } from "./utils/storage";
 
+import { SkinReadinessVariants, skinReadinessVariantAnchor } from "./components/SkinReadinessVariants";
+
 const TreatmentFAQ = lazy(() => import("./components/TreatmentFAQ"));
 const SkincareAssistant = lazy(() => import("./components/SkincareAssistant"));
 const OriginalImageManagerModal = lazy(() =>
@@ -726,7 +728,7 @@ export default function App() {
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet") return;
+    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== skinReadinessVariantAnchor) return;
     const frame = window.requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView();
     });
@@ -13371,6 +13373,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                   </div>
 
                   {/* Treatment FAQ Accordion Section */}
+                  {selectedTreatment.id === "skin-readiness" && <SkinReadinessVariants/>}
                   <Suspense fallback={null}>
                     <TreatmentFAQ faqList={selectedTreatment.faq || []} />
                   </Suspense>
