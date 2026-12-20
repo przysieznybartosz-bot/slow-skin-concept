@@ -691,11 +691,13 @@ export default function App() {
   const [treatmentCardModalTarget, setTreatmentCardModalTarget] = useState<Treatment | null>(null);
   const [isTreatmentCardModalOpen, setIsTreatmentCardModalOpen] = useState(false);
 
+  const [diagnoseSubTab, setDiagnoseSubTab] = useState<"form" | "barrierMap">(initialRoute.diagnoseSubTab === "barrierMap" ? "barrierMap" : "form");
   // Synchronize browser history and parse on popstate (Back / Forward browser buttons)
   useEffect(() => {
     const handlePopState = () => {
       const route = parseCurrentRoute();
       setActiveTab(route.tab);
+      setDiagnoseSubTab(route.diagnoseSubTab === "barrierMap" ? "barrierMap" : "form");
       if (route.legalDoc) {
         setLegalDoc(route.legalDoc);
       }
@@ -720,11 +722,12 @@ export default function App() {
   useEffect(() => {
     syncRoute({
       tab: activeTab,
+      diagnoseSubTab: diagnoseSubTab === "barrierMap" ? "barrierMap" : "analyzer",
       legalDoc: activeTab === "legal" ? legalDoc : undefined,
       treatmentSlug: selectedTreatment?.id,
       articleSlug: selectedArticle?.id
     });
-  }, [activeTab, legalDoc, selectedTreatment, selectedArticle]);
+  }, [activeTab, legalDoc, selectedTreatment, selectedArticle, diagnoseSubTab]);
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -2225,7 +2228,6 @@ export default function App() {
   const [diagnosticError, setDiagnosticError] = useState<string | null>(null);
   
   // Interactive Skin Barrier Map State
-  const [diagnoseSubTab, setDiagnoseSubTab] = useState<"form" | "barrierMap">("form");
   const [activeBarrierLayer, setActiveBarrierLayer] = useState<"microbiome" | "corneum" | "junctions" | "deep">("microbiome");
   const [barrierHealthState, setBarrierHealthState] = useState<"healthy" | "damaged">("damaged");
 
@@ -17193,6 +17195,27 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
           </div>
 
         </div>
+        <details className="mx-auto max-w-7xl px-6 py-5 text-sm">
+          <summary className="cursor-pointer">Mapa strony</summary>
+          <nav aria-label="Mapa strony" className="mt-4 grid gap-5 md:grid-cols-3">
+            <div className="flex flex-col gap-2">
+              <a href="/">Slow Skin Concept</a>
+              <a href="/metodologia">Metoda Slow Skin</a>
+              <a href="/diagnoza">Analiza skóry</a>
+              <a href="/paszport-skory">Paszport skóry</a>
+              <a href="/szkolenia">Szkolenia</a>
+              <a href="/sklep">Sklep</a>
+            </div>
+            <div className="flex flex-col gap-2">
+              <a href="/zabiegi">Zabiegi</a>
+              {TREATMENTS.map(t => <a key={t.id} href={"/zabiegi/"+t.id}>{t.title}</a>)}
+            </div>
+            <div className="flex flex-col gap-2">
+              <a href="/artykuly">Artykuły</a>
+              {ARTICLES.map(a => <a key={a.id} href={getArticlePath(a)}>{a.title}</a>)}
+            </div>
+          </nav>
+        </details>
       </footer>
 
       {/* BOOKING INVITATION MODAL WITH GOOGLE CALENDAR */}

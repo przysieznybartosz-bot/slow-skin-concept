@@ -114,6 +114,38 @@
       "destination": "/artykuly/art-hyperpigmentation-melasma.html"
     },
     {
+      "source": "/zabiegi",
+      "destination": "/zabiegi.html"
+    },
+    {
+      "source": "/metodologia",
+      "destination": "/metodologia.html"
+    },
+    {
+      "source": "/diagnoza",
+      "destination": "/diagnoza.html"
+    },
+    {
+      "source": "/paszport-skory",
+      "destination": "/paszport-skory.html"
+    },
+    {
+      "source": "/artykuly",
+      "destination": "/artykuly.html"
+    },
+    {
+      "source": "/szkolenia",
+      "destination": "/szkolenia.html"
+    },
+    {
+      "source": "/sklep",
+      "destination": "/sklep.html"
+    },
+    {
+      "source": "/zabiegi/:slug([a-z0-9-]+)",
+      "destination": "/zabiegi/:slug.html"
+    },
+    {
       "source": "/((?!api/|.*\\.(?:xml|txt|png|jpg|jpeg|svg|webp|ico|mp4|json|html|js|css)(?:\\?.*)?$).*)",
       "destination": "/index.html"
     }
