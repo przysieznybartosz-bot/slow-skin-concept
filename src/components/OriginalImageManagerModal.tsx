@@ -73,7 +73,7 @@ export const PRIMARY_SLOTS: OriginalImageSlot[] = [
     category: "key_tech",
     treatmentName: "Sonaris Pro (Twarz & Okolica Oka)",
     suggestedFilename: "sonaris-pro-therapy.png",
-    currentUrl: "/sonaris-pro-therapy.webp",
+    currentUrl: "/assets/aistudio/sonaris-pro-therapy-4x3.webp",
     description: "Komfortowa głowica Sonaris Pro aplikowana na twarz — poprawa napięcia i gładkości bez nakłuwania."
   },
   {

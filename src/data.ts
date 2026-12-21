@@ -125,7 +125,7 @@ export const TREATMENTS: Treatment[] = [
     price: "350 PLN — 450 PLN, zależnie od zakresu zabiegu",
     description: "Acne Balance Therapy to indywidualnie komponowany zabieg dla skóry skłonnej do zaskórników, grudek, nadmiernego wydzielania sebum i nawracających niedoskonałości. Zabieg nie opiera się na intensywnym przesuszaniu ani jednym sztywnym schemacie oczyszczania. Jego przebieg wynika z dokładnej oceny stanu bariery, sposobu rogowacenia, charakteru zmian, poziomu reaktywności oraz tolerancji dotychczasowej pielęgnacji. Celem zabiegu jest łagodne oczyszczenie, wsparcie prawidłowego procesu złuszczania, pielęgnacja skóry łojotokowej oraz stworzenie warunków sprzyjających równowadze bariery i mikrobiomu. W przypadku rozpoznanego przez lekarza trądziku zabieg może stanowić element wspierającej pielęgnacji kosmetologicznej, prowadzonej z uwzględnieniem zaleceń dermatologa.",
     focus: "Kierunek działania: OCZYSZCZENIE • SEBUM • ROGOWACENIE • MIKROBIOM • Poszanowanie bariery ochronnej",
-    image: "/acne-balance-therapy.webp",
+    image: "/assets/aistudio/acne-balance-therapy-4x3.webp",
     indications: [
       "Tendencja do zaskórników otwartych i zamkniętych",
       "Nadmierne przetłuszczanie się skóry (łojotok)",
@@ -702,7 +702,7 @@ export const TREATMENTS: Treatment[] = [
     price: "180 zł — 350 zł (Pakiety 6 zabiegów od 900 zł)",
     description: "Sonaris Pro Therapy jest komfortowym, nieinwazyjnym zabiegiem wykorzystującym impulsy elektromagnetyczne aplikowane za pomocą specjalnie zaprojektowanych głowic. Procedura nie narusza ciągłości naskórka i nie wymaga okresu rekonwalescencji. Zabieg przeznaczony jest dla skóry z pierwszymi oznakami starzenia, utratą elastyczności, drobnymi zmarszczkami oraz zmęczonym, nierównym kolorytem. Może być wykonywany na twarz, szyję, dekolt oraz delikatną okolicę oczu. W Slow Skin Concept technologia nie jest wykorzystywana według jednego, gotowego protokołu. Obszar pracy, rodzaj głowicy, intensywność oraz czas działania są dobierane indywidualnie do kondycji, wrażliwości i aktualnej gotowości biologicznej skóry.",
     focus: "Impulsy elektromagnetyczne, napięcie, gładkość i witalność skóry, delikatna okolica oka, brak naruszania naskórka",
-    image: "/sonaris-pro-therapy.webp",
+    image: "/assets/aistudio/sonaris-pro-therapy-4x3.webp",
     indications: [
       "Pierwsze oznaki starzenia",
       "Utrata napięcia i elastyczności",
@@ -982,7 +982,7 @@ export const TREATMENTS: Treatment[] = [
     price: "350 PLN — 450 PLN (Pakiety 4 zabiegów od 1260 PLN)",
     description: "Dwuetapowy, bezpieczny zabieg łączący delikatne mikrozłuszczanie naskórka z zaawansowaną aplikacją składników aktywnych pod ciśnieniem czystego tlenu. W pierwszym etapie chłodny strumień tlenu i soli fizjologicznej bezdotykowo usuwa martwe komórki naskórka, odświeża i koi skórę. W drugim etapie spersonalizowany koktajl odżywczy (nawilżający, kojący barierę, wyrównujący koloryt lub regenerujący) jest wprowadzany infuzją tlenową. Zabieg w 100% nieinwazyjny, idealny przed ważnym wydarzeniem oraz dla cer wrażliwych i naczyniowych.",
     focus: "Tlenowo-solna mikrodermabrazja, czysty tlen pod ciśnieniem, NMF, ectoina, peptydy, brak rekonwalescencji, efekt 'red carpet'",
-    image: "/oksybrazja-infuzja-tlenowa.webp",
+    image: "/assets/aistudio/oksybrazja-infuzja-tlenowa-4x3.webp",
     indications: [
       "Skóra sucha, odwodniona, ściągnięta i szorstka w dotyku",
       "Cera poszarzała, matowa, zmęczona i pozbawiona naturalnego blasku",
@@ -1134,7 +1134,7 @@ export const TREATMENTS: Treatment[] = [
     price: "350 PLN — 450 PLN (Pakiety 3 zabiegów od 945 PLN)",
     description: "Łagodny, nowoczesny zabieg łączący kontrolowane mikrozłuszczanie warstwy rogowej naskórka za pomocą sterylnego nanodysku, kojący masaż wibracyjny oraz precyzyjne stemplowanie wprowadzające preparaty aktywne. W odróżnieniu od klasycznej mezoterapii mikroigłowej, nanodyski nie nakłuwają żywych warstw skóry właściwej i nie powodują krwawienia ani konieczności rekonwalescencji. Procedura usuwa zrogowaciałe komórki, wygładza naskórek i tworzy optymalne warunki do biodostępności dobranych substancji odżywczych.",
     focus: "Jednorazowy kartridż z nanodyskiem, mikrozłuszczanie frakcyjne, stemplowanie, brak nakłuwania, zero rekonwalescencji",
-    image: "/nanobrazja-nanopen.webp",
+    image: "/assets/aistudio/nanobrazja-4x3.webp",
     indications: [
       "Skóra szorstka, nierówna w strukturze lub nadmiernie zrogowaciała",
       "Cera sucha, odwodniona, pozbawiona komfortu i elastyczności",
@@ -1979,7 +1979,7 @@ export const TREATMENTS: Treatment[] = [
     price: "350 PLN — 450 PLN",
     description: "Zaawansowana technologia mikrozłuszczania frakcyjnego przy pomocy sterylnych nanodysków krzemowych. Otwiera tysiące mikrokanalików w warstwie rogowej naskórka, zwiększając wchłanianie substancji biomimetycznych o kilkaset procent bez krwawienia i bez naruszenia skóry właściwej.",
     focus: "Frakcyjne mikrozłuszczanie, transport substancji aktywnych, wygładzenie porów",
-    image: "/nanobrasion.webp",
+    image: "/assets/aistudio/nanobrazja-4x3.webp",
     indications: [
       "Nierówna tekstura skóry, drobne zmarszczki, rozszerzone pory",
       "Przebarwienia naskórkowe i brak blasku",

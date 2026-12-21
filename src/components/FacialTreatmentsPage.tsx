@@ -101,7 +101,7 @@ export const FacialTreatmentsPage: React.FC<FacialTreatmentsPageProps> = ({
       time: "75–90 minut",
       price: "350–450 zł",
       desc: "Fizjologiczna regulacja pracy gruczołów łojowych i wsparcie mikrobiomu bez przesuszania naskórka i bez niszczenia spoiwa ceramidowego.",
-      image: "/acne-balance-therapy.webp"
+      image: "/assets/aistudio/acne-balance-therapy-4x3.webp"
     },
     {
       id: "adult-acne-therapy",

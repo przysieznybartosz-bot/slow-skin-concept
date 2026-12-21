@@ -618,7 +618,7 @@ export default function App() {
       return customTreatmentImages["ceragem"] || "/ceragem_bed.webp" || treatment.image;
     }
     if (treatment.id === "sonaris-pro-therapy") {
-      return customTreatmentImages["sonaris-pro-therapy"] || customTreatmentImages["sonaris-pro"] || "/sonaris-pro-therapy.webp" || treatment.image;
+      return customTreatmentImages["sonaris-pro-therapy"] || customTreatmentImages["sonaris-pro"] || "/assets/aistudio/sonaris-pro-therapy-4x3.webp" || treatment.image;
     }
     if (treatment.id === "stymulatory-tkankowe") {
       return customTreatmentImages["stymulatory"] || "/stymulatory_tkankowe.webp" || treatment.image;
