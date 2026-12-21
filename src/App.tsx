@@ -121,6 +121,9 @@ const BookingModal = lazy(() =>
 const ShopPage = lazy(() =>
   import("./components/ShopPage").then((m) => ({ default: m.ShopPage }))
 );
+const SkinInfuzionPage = lazy(() =>
+  import("./components/SkinInfuzionPage").then((m) => ({ default: m.SkinInfuzionPage }))
+);
 const TrainingPage = lazy(() =>
   import("./components/TrainingPage").then((m) => ({ default: m.TrainingPage }))
 );
@@ -477,7 +480,7 @@ const COMMON_PROBLEMS = [
 
 export default function App() {
   const initialRoute = useRef(parseCurrentRoute()).current;
-  const [activeTab, setActiveTab] = useState<"cover" | "journal" | "method" | "clinic" | "diagnose" | "account" | "shop" | "training" | "admin" | "legal">(initialRoute.tab);
+  const [activeTab, setActiveTab] = useState<"cover" | "journal" | "method" | "clinic" | "diagnose" | "account" | "shop" | "training" | "admin" | "legal" | "skin-infuzion">(initialRoute.tab);
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(initialRoute.legalDoc || "privacy");
   
   // Helper to set google translate cookie with proper secure iframe support (SameSite=None; Secure) and subdomains
@@ -726,7 +729,7 @@ export default function App() {
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet") return;
+    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== "skin-infuzion-wprowadzenie") return;
     const frame = window.requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView();
     });
@@ -2480,6 +2483,14 @@ export default function App() {
     setIsShopMenuOpen(false);
     setIsTrainingMenuOpen(false);
 
+    if (url === "/skin-infuzion" || url === "/skin-infuzion/") {
+      setActiveTab("skin-infuzion");
+      setSelectedTreatment(null);
+      setSelectedArticle(null);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
     if (url.includes("sklep") || url === "/sklep/" || url === "/sklep" || url === "sklep" || url === "/produkty/" || url === "/butik/") {
       setActiveTab("shop");
       setSelectedTreatment(null);
@@ -3222,7 +3233,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
         }`}
         style={{ position: "sticky", top: 0, zIndex: 50 }}
       >
-        <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 md:px-8 xl:px-12 h-16 sm:h-18 lg:h-20 flex items-center justify-between gap-3 md:gap-6">
+        <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-5 xl:px-6 2xl:px-12 h-16 sm:h-18 lg:h-20 flex items-center justify-between gap-2 lg:gap-3 xl:gap-4 2xl:gap-6">
           
           {/* Brand Logo in Quiet Luxury Aesthetics */}
           <a 
@@ -3232,11 +3243,11 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
             id="brand-logo"
             aria-label="Slow Skin Concept — Strona Główna"
           >
-            <BrandLogo className="h-7 sm:h-8 md:h-8.5 lg:h-8.5 xl:h-9 max-w-[190px] sm:max-w-[220px] md:max-w-[250px] lg:max-w-[260px] xl:max-w-[310px] w-auto group-hover:opacity-90" variant="header" />
+            <BrandLogo className="h-7 sm:h-8 md:h-8.5 lg:h-7.5 xl:h-8 2xl:h-9 max-w-[190px] sm:max-w-[210px] md:max-w-[230px] lg:max-w-[190px] xl:max-w-[225px] 2xl:max-w-[295px] w-auto group-hover:opacity-90" variant="header" />
           </a>
 
           {/* Minimalist Editorial Navigation with Mega Menu Hover Triggers - Perfectly Centered & Spaced */}
-          <nav aria-label="Nawigacja główna" className="hidden lg:flex items-center justify-center gap-6 xl:gap-9 2xl:gap-11 h-full mx-auto px-2">
+          <nav aria-label="Nawigacja główna" className="hidden lg:flex items-center justify-center gap-2.5 xl:gap-4 2xl:gap-9 h-full mx-auto px-1">
             {/* 1. Problemy skóry */}
             <div 
               className="relative h-full flex items-center"
@@ -3244,7 +3255,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
               onMouseLeave={handleProblemsMenuMouseLeave}
             >
               <button 
-                className={`text-[10.5px] xl:text-[11.5px] tracking-[0.12em] xl:tracking-[0.18em] uppercase font-mono transition-all py-2 border-b-2 flex items-center gap-1.5 cursor-pointer leading-none whitespace-nowrap ${isProblemsMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
+                className={`text-[9.5px] xl:text-[10px] 2xl:text-[11.5px] tracking-[0.06em] xl:tracking-[0.09em] 2xl:tracking-[0.16em] uppercase font-mono transition-all py-2 border-b-2 flex items-center gap-1 cursor-pointer leading-none whitespace-nowrap ${isProblemsMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
               >
                 <span className="whitespace-nowrap">Problemy skóry</span>
                 <span className={`text-[7px] xl:text-[8px] transition-transform duration-300 ${isProblemsMenuOpen ? "rotate-180 text-luxury-gold" : "text-luxury-dark/90"}`}>▼</span>
@@ -3258,7 +3269,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
               onMouseLeave={handleMegaMenuMouseLeave}
             >
               <button 
-                className={`text-[10.5px] xl:text-[11.5px] tracking-[0.12em] xl:tracking-[0.18em] uppercase font-mono transition-all py-2 border-b-2 flex items-center gap-1.5 cursor-pointer leading-none whitespace-nowrap ${isMegaMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
+                className={`text-[9.5px] xl:text-[10px] 2xl:text-[11.5px] tracking-[0.06em] xl:tracking-[0.09em] 2xl:tracking-[0.16em] uppercase font-mono transition-all py-2 border-b-2 flex items-center gap-1 cursor-pointer leading-none whitespace-nowrap ${isMegaMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
               >
                 <span className="whitespace-nowrap">Zabiegi & Konsultacja</span>
                 <span className={`text-[7px] xl:text-[8px] transition-transform duration-300 ${isMegaMenuOpen ? "rotate-180 text-luxury-gold" : "text-luxury-dark/90"}`}>▼</span>
@@ -3269,7 +3280,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
             <a 
               href="/metodologia"
               onClick={(e) => { e.preventDefault(); setActiveTab("method"); setSelectedArticle(null); setSelectedTreatment(null); setIsMegaMenuOpen(false); setIsProblemsMenuOpen(false); setIsShopMenuOpen(false); setIsTrainingMenuOpen(false); }}
-              className={`text-[10.5px] xl:text-[11.5px] tracking-[0.12em] xl:tracking-[0.18em] uppercase font-mono transition-all py-2 border-b-2 leading-none whitespace-nowrap ${activeTab === "method" && !isMegaMenuOpen && !isProblemsMenuOpen && !isShopMenuOpen && !isTrainingMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
+              className={`text-[9.5px] xl:text-[10px] 2xl:text-[11.5px] tracking-[0.06em] xl:tracking-[0.09em] 2xl:tracking-[0.16em] uppercase font-mono transition-all py-2 border-b-2 leading-none whitespace-nowrap ${activeTab === "method" && !isMegaMenuOpen && !isProblemsMenuOpen && !isShopMenuOpen && !isTrainingMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
             >
               <span className="whitespace-nowrap">Metoda Autorska</span>
             </a>
@@ -3290,7 +3301,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                   setIsShopMenuOpen(false);
                   setIsTrainingMenuOpen(false);
                 }}
-                className={`text-[10.5px] xl:text-[11.5px] tracking-[0.12em] xl:tracking-[0.18em] uppercase font-mono transition-all py-2 border-b-2 flex items-center gap-1.5 cursor-pointer leading-none whitespace-nowrap ${activeTab === "shop" || isShopMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
+                className={`text-[9.5px] xl:text-[10px] 2xl:text-[11.5px] tracking-[0.06em] xl:tracking-[0.09em] 2xl:tracking-[0.16em] uppercase font-mono transition-all py-2 border-b-2 flex items-center gap-1 cursor-pointer leading-none whitespace-nowrap ${activeTab === "shop" || isShopMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
                 id="nav-tab-shop"
                 title="Sklep E-Commerce — slow-skin.shop"
               >
@@ -3307,7 +3318,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
             >
               <button 
                 onClick={() => { setActiveTab("training"); setSelectedArticle(null); setSelectedTreatment(null); setIsMegaMenuOpen(false); setIsProblemsMenuOpen(false); setIsShopMenuOpen(false); setIsTrainingMenuOpen(false); }}
-                className={`text-[10.5px] xl:text-[11.5px] tracking-[0.12em] xl:tracking-[0.18em] uppercase font-mono transition-all py-2 border-b-2 flex items-center gap-1.5 cursor-pointer leading-none whitespace-nowrap ${activeTab === "training" || isTrainingMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
+                className={`text-[9.5px] xl:text-[10px] 2xl:text-[11.5px] tracking-[0.06em] xl:tracking-[0.09em] 2xl:tracking-[0.16em] uppercase font-mono transition-all py-2 border-b-2 flex items-center gap-1 cursor-pointer leading-none whitespace-nowrap ${activeTab === "training" || isTrainingMenuOpen ? "border-luxury-gold text-luxury-gold font-medium" : "border-transparent text-luxury-dark/95 hover:text-luxury-dark"}`}
                 id="nav-tab-training"
               >
                 <span className="whitespace-nowrap">Szkolenia</span>
@@ -3317,7 +3328,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
           </nav>
 
           {/* Action & Hamburger Toggle for Tablet/Mobile - Perfectly Centered in Height */}
-          <div className="flex items-center gap-2 sm:gap-2.5 xl:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 xl:gap-2 2xl:gap-3 shrink-0">
             {/* Moje Konto Button */}
             <button
               type="button"
@@ -3333,7 +3344,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
             {/* Active Phone Call Button - Exact Matching height and baseline alignment */}
             <a
               href="tel:793088854"
-              className="hidden md:inline-flex px-3 xl:px-4 border border-luxury-sand text-[10px] xl:text-[11px] tracking-[0.08em] xl:tracking-[0.11em] font-mono text-luxury-dark hover:border-luxury-gold hover:text-luxury-gold transition-all duration-300 items-center gap-1.5 xl:gap-2 font-medium h-9 sm:h-10 justify-center whitespace-nowrap leading-none shrink-0"
+              className="hidden md:inline-flex px-2.5 xl:px-3 2xl:px-4 border border-luxury-sand text-[9.5px] xl:text-[10px] 2xl:text-[11px] tracking-[0.04em] xl:tracking-[0.07em] 2xl:tracking-[0.11em] font-mono text-luxury-dark hover:border-luxury-gold hover:text-luxury-gold transition-all duration-300 items-center gap-1.5 font-medium h-9 sm:h-10 justify-center whitespace-nowrap leading-none shrink-0"
               id="header-phone-btn"
             >
               <Phone className="w-3.5 h-3.5 text-luxury-gold shrink-0 transition-transform duration-300" strokeWidth={1.3} />
@@ -3342,7 +3353,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
 
             <button
               onClick={() => { setActiveTab("diagnose"); setDiagnosticStep(0); setSelectedArticle(null); setSelectedTreatment(null); setIsMobileMenuOpen(false); }}
-              className={`hidden lg:inline-flex px-3.5 xl:px-5 border border-luxury-dark/80 text-[10px] xl:text-[11px] tracking-[0.12em] xl:tracking-[0.15em] uppercase font-mono transition-all rounded-none hover:bg-luxury-dark hover:text-luxury-cream h-9 sm:h-10 items-center justify-center whitespace-nowrap leading-none shrink-0 ${activeTab === "diagnose" ? "bg-luxury-gold border-luxury-gold text-white block" : ""}`}
+              className={`hidden lg:inline-flex px-2.5 xl:px-3.5 2xl:px-5 border border-luxury-dark/80 text-[9.5px] xl:text-[10px] 2xl:text-[11px] tracking-[0.06em] xl:tracking-[0.1em] 2xl:tracking-[0.15em] uppercase font-mono transition-all rounded-none hover:bg-luxury-dark hover:text-luxury-cream h-9 sm:h-10 items-center justify-center whitespace-nowrap leading-none shrink-0 ${activeTab === "diagnose" ? "bg-luxury-gold border-luxury-gold text-white block" : ""}`}
               id="cta-diagnose-btn"
             >
               Konsultacja AI
@@ -5283,6 +5294,10 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
               {activeTab === "method" && (
                 <span className="text-luxury-dark select-none uppercase font-medium">Metoda Autorska</span>
               )}
+
+              {activeTab === "skin-infuzion" && (
+                <span className="text-luxury-dark select-none uppercase font-medium">SKIN INFUZION™</span>
+              )}
               
               {activeTab === "clinic" && (
                 <>
@@ -5330,6 +5345,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
               {activeTab === "cover" && "Okładka No. 1"}
               {activeTab === "journal" && (selectedArticle ? "Lektura Ekspercka" : "Artykuły i Poradniki")}
               {activeTab === "method" && "Autorska Metoda Pracy"}
+              {activeTab === "skin-infuzion" && "Pielęgnacja domowa"}
               {activeTab === "clinic" && (selectedTreatment ? "Monografia Rytuału" : "Menu Zabiegowe")}
               {activeTab === "diagnose" && (diagnosticStep === 7 ? "Twój Plan Pielęgnacji" : "Interaktywny Analizator")}
             </div>
@@ -6132,6 +6148,70 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                             </div>
                           </div>
                         ))}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* Krótkie przejście od gabinetu do pielęgnacji domowej: SKIN INFUZION™ */}
+                <section
+                  id="skin-infuzion-wprowadzenie" style={{ scrollMarginTop: "5rem" }}
+                  className="py-16 md:py-20 border-t border-luxury-sand/30"
+                >
+                  <div className="max-w-6xl mx-auto px-4">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_auto] gap-8 lg:gap-x-12 lg:gap-y-6 items-center">
+                      {/* Wprowadzenie */}
+                      <div className="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end space-y-4">
+                        <span className="font-mono text-[10px] tracking-[0.22em] text-luxury-gold uppercase block font-semibold">
+                          SKIN INFUZION™ · Pielęgnacja domowa
+                        </span>
+                        <h2 className="font-serif text-3xl sm:text-4xl font-light text-luxury-dark tracking-tight leading-tight">
+                          Zabieg w gabinecie. Pielęgnacja w domu. Jeden plan dla skóry.
+                        </h2>
+                        <div className="w-12 h-[1px] bg-luxury-gold/50" aria-hidden="true" />
+                        <p className="font-sans text-sm sm:text-base text-luxury-dark leading-relaxed max-w-xl">
+                          W Slow Skin Concept dobieramy zabiegi i pielęgnację domową w ramach jednego planu. Autorski duet Katarzyny Brzezińskiej pokazuje, jak przenieść to podejście do codziennej rutyny.
+                        </p>
+                      </div>
+
+                      {/* Zdjęcie duetu */}
+                      <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2">
+                        <div className="border border-luxury-sand bg-luxury-sand/20 p-2 sm:p-3 max-w-lg mx-auto lg:max-w-none lg:ml-auto">
+                          <img
+                            src="/src/assets/images/skin_infuzion_duet.webp"
+                            alt="Duet kosmetyków SKIN INFUZION™: pianka oczyszczająca RESET FOAM i krem o strukturze lamelarnej BALANCE CREAM"
+                            width={1254}
+                            height={1254}
+                            loading="lazy"
+                            decoding="async"
+                            className="w-full h-auto block aspect-square object-contain bg-[#efe7d8]/40"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Podpisy produktów i pojedynczy odnośnik */}
+                      <div className="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start space-y-6">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-luxury-sand/60">
+                          <p className="font-sans text-sm text-luxury-dark leading-relaxed">
+                            <strong className="font-serif text-lg font-medium block text-luxury-dark">RESET FOAM</strong>
+                            pianka oczyszczająca
+                          </p>
+                          <p className="font-sans text-sm text-luxury-dark leading-relaxed">
+                            <strong className="font-serif text-lg font-medium block text-luxury-dark">BALANCE CREAM</strong>
+                            krem o strukturze lamelarnej
+                          </p>
+                        </div>
+                        <a
+                          href="/skin-infuzion"
+                          onClick={(e) => {
+                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                            e.preventDefault();
+                            handleLinkClick("/skin-infuzion");
+                          }}
+                          className="inline-flex w-full sm:w-auto items-center justify-center px-6 py-3.5 bg-luxury-dark text-luxury-cream font-mono text-xs uppercase tracking-[0.16em] hover:bg-luxury-charcoal transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-luxury-gold"
+                        >
+                          Poznaj duet SKIN INFUZION™
+                        </a>
                       </div>
                     </div>
                   </div>
@@ -15719,6 +15799,36 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                   onOpenBooking={(t) => {
                     if (t) setBookingTreatment(t);
                     else setBookingTreatment(TREATMENTS[0]);
+                  }}
+                />
+              </Suspense>
+            </motion.div>
+          )}
+
+          {/* PODSTRONA REDAKCYJNA: SKIN INFUZION™ (/skin-infuzion) */}
+          {activeTab === "skin-infuzion" && (
+            <motion.div
+              key="skin-infuzion"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -15 }}
+              transition={{ duration: 0.4 }}
+              className="notranslate"
+              id="tab-skin-infuzion"
+            >
+              <Suspense fallback={<div className="py-16 text-center font-mono text-xs uppercase tracking-widest text-luxury-gold">Ładowanie strony SKIN INFUZION™...</div>}>
+                <SkinInfuzionPage
+                  onNavigateClinic={() => {
+                    setActiveTab("clinic");
+                    setSelectedTreatment(null);
+                    setSelectedArticle(null);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }}
+                  onNavigateHome={() => {
+                    setActiveTab("cover");
+                    setSelectedTreatment(null);
+                    setSelectedArticle(null);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
                 />
               </Suspense>

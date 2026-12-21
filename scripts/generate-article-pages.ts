@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { ARTICLES } from "../src/data";
+import { SKIN_INFUZION_ARTICLE, SKIN_INFUZION_SEO } from "../src/skinInfuzionContent";
 
 const SITE_ORIGIN = "https://slow-skin-concept.pl";
 
@@ -144,6 +145,56 @@ function main() {
   }
 
   console.log(`[generate-article-pages] Generated ${ARTICLES.length} static article HTML pages in dist/artykuly/`);
+
+  // Prerender canonical /skin-infuzion page with full readable initial HTML and exact SEO metadata
+  const ogSkinInfuzionImage = `${SITE_ORIGIN}${SKIN_INFUZION_SEO.image}`;
+  let skinHtml = baseHtml.replace(/(<body\b[^>]*>[\s\S]*?)<noscript>[\s\S]*?<\/noscript>/i, "$1");
+  skinHtml = skinHtml.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlText(SKIN_INFUZION_SEO.title)}</title>`);
+  skinHtml = replaceMetaName(skinHtml, "description", SKIN_INFUZION_SEO.description);
+  skinHtml = skinHtml.replace(
+    /(<link\s+rel="canonical"\s+id="canonical-url"\s+href=")[^"]*("\s*\/?>)/i,
+    `$1${escapeHtmlAttr(SKIN_INFUZION_SEO.canonicalUrl)}$2`
+  );
+  skinHtml = replaceMetaProperty(skinHtml, "og:type", "article");
+  skinHtml = replaceMetaProperty(skinHtml, "og:url", SKIN_INFUZION_SEO.canonicalUrl);
+  skinHtml = replaceMetaProperty(skinHtml, "og:title", SKIN_INFUZION_SEO.title);
+  skinHtml = replaceMetaProperty(skinHtml, "og:description", SKIN_INFUZION_SEO.description);
+  skinHtml = replaceMetaProperty(skinHtml, "og:image", ogSkinInfuzionImage);
+  skinHtml = replaceMetaProperty(skinHtml, "og:image:secure_url", ogSkinInfuzionImage);
+  skinHtml = replaceMetaProperty(skinHtml, "og:image:type", "image/webp");
+  skinHtml = replaceMetaProperty(skinHtml, "og:image:width", String(SKIN_INFUZION_SEO.imageWidth));
+  skinHtml = replaceMetaProperty(skinHtml, "og:image:height", String(SKIN_INFUZION_SEO.imageHeight));
+  skinHtml = replaceMetaProperty(skinHtml, "og:image:alt", SKIN_INFUZION_SEO.imageAlt);
+  skinHtml = replaceMetaName(skinHtml, "twitter:url", SKIN_INFUZION_SEO.canonicalUrl);
+  skinHtml = replaceMetaName(skinHtml, "twitter:title", SKIN_INFUZION_SEO.title);
+  skinHtml = replaceMetaName(skinHtml, "twitter:description", SKIN_INFUZION_SEO.description);
+  skinHtml = replaceMetaName(skinHtml, "twitter:image", ogSkinInfuzionImage);
+
+  const initialArticleHtml = [
+    `<main style="max-width:64rem;margin:0 auto;padding:2rem 1rem;color:#04251f;background:#fbfaf6">`,
+    `<article id="skin-infuzion-article">`,
+    `<h1>${escapeHtmlText(SKIN_INFUZION_ARTICLE.h1)}</h1>`,
+    `<p>${escapeHtmlText(SKIN_INFUZION_ARTICLE.lead)}</p>`,
+    ...SKIN_INFUZION_ARTICLE.introParagraphs.map((p) => `<p>${escapeHtmlText(p)}</p>`),
+    `<h2>${escapeHtmlText(SKIN_INFUZION_ARTICLE.experienceHeading)}</h2>`,
+    ...SKIN_INFUZION_ARTICLE.experienceParagraphs.map((p) => `<p>${escapeHtmlText(p)}</p>`),
+    `<h2>${escapeHtmlText(SKIN_INFUZION_ARTICLE.duetHeading)}</h2>`,
+    ...SKIN_INFUZION_ARTICLE.products.map(
+      (p) => `<h3>${escapeHtmlText(p.name)}</h3><p>${escapeHtmlText(p.description)}</p>`
+    ),
+    `<p>${escapeHtmlText(SKIN_INFUZION_ARTICLE.duetSummary)}</p>`,
+    `<h2>${escapeHtmlText(SKIN_INFUZION_ARTICLE.regulationHeading)}</h2>`,
+    ...SKIN_INFUZION_ARTICLE.regulationParagraphs.map((p) => `<p>${escapeHtmlText(p)}</p>`),
+    `<p>${escapeHtmlText(SKIN_INFUZION_ARTICLE.closingLine)}</p>`,
+    `<footer><p>${escapeHtmlText(SKIN_INFUZION_ARTICLE.authorName)}</p><p>${escapeHtmlText(SKIN_INFUZION_ARTICLE.authorBio)}</p></footer>`,
+    `</article>`,
+    `<aside aria-label="Wyniki badań i źródła"><p>W ankiecie dotyczącej RESET FOAM 15 osób oceniało oczyszczanie i komfort stosowania pianki. W osobnym badaniu BALANCE CREAM 21 osób przez 14 dni stosowało krem i oceniało m.in. odczuwane nawilżenie oraz komfort skóry. Są to samooceny uczestników, a nie wyniki pomiarów klinicznych. Wyniki każdego badania dotyczą wyłącznie ocenianego produktu. Wyniki badań, składy oraz oceny użytkowników obu produktów znajdziesz na stronie <a href="https://slow-skin.shop/zrodla-i-badania" target="_blank" rel="noopener noreferrer">slow-skin.shop/zrodla-i-badania</a>.</p></aside>`,
+    `</main>`,
+  ].join("\n");
+
+  skinHtml = skinHtml.replace('<div id="root"></div>', `<div id="root">${initialArticleHtml}</div>`);
+  fs.writeFileSync(path.join(distDir, "skin-infuzion.html"), skinHtml, "utf-8");
+  console.log("[generate-article-pages] Generated static /skin-infuzion HTML page at dist/skin-infuzion.html");
 }
 
 main();

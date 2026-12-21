@@ -6,6 +6,7 @@
 
 import { TREATMENTS, ARTICLES } from "../data";
 import { Treatment, MagazineArticle } from "../types";
+import { SKIN_INFUZION_SEO } from "../skinInfuzionContent";
 
 export type LegalDocType = "privacy" | "rodo" | "terms" | "cookies";
 
@@ -31,7 +32,7 @@ export function getArticleFullUrl(articleOrId: string | { id: string }): string 
 }
 
 export interface RouteState {
-  tab: "cover" | "journal" | "method" | "clinic" | "diagnose" | "account" | "shop" | "training" | "admin" | "legal";
+  tab: "cover" | "journal" | "method" | "clinic" | "diagnose" | "account" | "shop" | "training" | "admin" | "legal" | "skin-infuzion";
   legalDoc?: LegalDocType;
   treatmentSlug?: string | null;
   articleSlug?: string | null;
@@ -279,7 +280,10 @@ export function parseCurrentRoute(): RouteState {
     return { tab: "diagnose", diagnoseSubTab: "barrierMap" };
   }
 
-  // 7. Shop
+  // 7. Shop & SKIN INFUZION™ Editorial Page
+  if (path === "/skin-infuzion") {
+    return { tab: "skin-infuzion" };
+  }
   if (path === "/sklep" || path === "/produkty" || path === "/kosmetyki") {
     return { tab: "shop" };
   }
@@ -337,6 +341,9 @@ export function getPathForRoute(state: RouteState): string {
   }
   if (state.tab === "diagnose") {
     return state.diagnoseSubTab === "barrierMap" ? "/paszport-skory" : "/diagnoza";
+  }
+  if (state.tab === "skin-infuzion") {
+    return SKIN_INFUZION_SEO.path;
   }
   if (state.tab === "shop") {
     return "/sklep";
@@ -460,6 +467,13 @@ export function updateSeoTags(
       case "diagnose":
         pageTitle = "Analiza Potrzeb Skóry i Paszport Skóry | Slow Skin Concept";
         pageDesc = "Interaktywny analizator potrzeb skóry, mapa kondycji bariery hydrolipidowej oraz indywidualny plan pielęgnacji.";
+        break;
+      case "skin-infuzion":
+        ogType = "article";
+        pageTitle = SKIN_INFUZION_SEO.title;
+        pageDesc = SKIN_INFUZION_SEO.description;
+        ogImage = `${SITE_ORIGIN}${SKIN_INFUZION_SEO.image}`;
+        ogImageAlt = SKIN_INFUZION_SEO.imageAlt;
         break;
       case "shop":
         pageTitle = "Sklep Kosmetologiczny Slow Skin Concept";

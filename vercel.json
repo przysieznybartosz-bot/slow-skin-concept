@@ -110,6 +110,10 @@
       "destination": "/artykuly/art-hyperpigmentation-melasma.html"
     },
     {
+      "source": "/skin-infuzion",
+      "destination": "/skin-infuzion.html"
+    },
+    {
       "source": "/((?!api/|.*\\.(?:xml|txt|png|jpg|jpeg|svg|webp|ico|mp4|json|html|js|css)(?:\\?.*)?$).*)",
       "destination": "/index.html"
     }
