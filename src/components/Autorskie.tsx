@@ -1,3 +1,4 @@
+import DemodexMedia, { mediaId, mediaTitle } from "./DemodexMedia";
 import React, { useState } from "react";
 import { ArrowRight, ArrowUpRight, ArrowLeft } from "lucide-react";
 import items from "../autorskie.json";
@@ -59,6 +60,7 @@ function copy(blocks:string[][]) {
 export default function Autorskie({slug,book}:{slug?:string;book?:()=>void}){
   const item=items.find(t=>t.slug===slug);
   if(!item) return <Collection/>;
+  const showMedia = item.slug === "slow-skin-demodex-balance";
   const next=items[(items.indexOf(item)+1)%items.length];
   const sections:{title:string,body:string[][]}[]=[{title:"",body:[]}];
   for(const block of item.blocks){
@@ -80,11 +82,12 @@ export default function Autorskie({slug,book}:{slug?:string;book?:()=>void}){
       <Art item={item}/>
     </div>
     <div className="az-reader">
-      <aside><small>W tym opisie</small>{sections.slice(1).map((s,i)=><a href={'#opis-'+(i+1)} key={i}>{s.title}</a>)}</aside>
+      <aside><small>W tym opisie</small>{sections.slice(1).map((s,i)=><a href={'#opis-'+(i+1)} key={i}>{s.title}</a>)}{showMedia && <a href={"#"+mediaId}>{mediaTitle}</a>}</aside>
       <div className="az-text">
         <details className="az-jump">
           <summary>Przejdź do sekcji</summary>
           {sections.slice(1).map((s,i)=><a key={i} href={'#opis-'+(i+1)} onClick={e=>{ e.currentTarget.closest('details')?.removeAttribute('open') }}>{s.title}</a>)}
+          {showMedia && <a href={"#"+mediaId} onClick={e=>e.currentTarget.closest("details")?.removeAttribute("open")}>{mediaTitle}</a>}
         </details>
         <p className="az-keywords">{item.keywords}</p>
         {sections.map((s,i)=><section key={i} id={'opis-'+i}>
@@ -92,6 +95,7 @@ export default function Autorskie({slug,book}:{slug?:string;book?:()=>void}){
           {s.title===item.infoTitle&&<dl>{Object.entries(facts).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
           {copy(s.body)}
         </section>)}
+        {showMedia && <DemodexMedia/>}
         {booking}
       </div>
     </div>
