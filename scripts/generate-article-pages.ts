@@ -155,8 +155,8 @@ function main() {
     const meta = therapyMeta(slug);
     const canonical = SITE_ORIGIN + meta.path;
     const body = renderToStaticMarkup(React.createElement(Autorskie,{slug}));
-    let html = baseHtml.replace(/(<body\b[^>]*>[sS]*?)<noscript>[sS]*?<\/noscript>/i, "$1")
-      .replace(/<title>[sS]*?<\/title>/i, "<title>"+escapeHtmlText(meta.title)+"</title>")
+    let html = baseHtml.replace(/(<body\b[^>]*>[\s\S]*?)<noscript>[\s\S]*?<\/noscript>/i, "$1")
+      .replace(/<title>[\s\S]*?<\/title>/i, "<title>"+escapeHtmlText(meta.title)+"</title>")
       .replace(/(<link\s+rel="canonical"\s+id="canonical-url"\s+href=")[^"]*"/i, '$1'+canonical+'"')
       .replace('<div id="root"></div>',()=>'<div id="root"><main class="max-w-7xl mx-auto px-4 py-10">'+body+'</main></div>');
     html=replaceMetaName(html,"description",meta.description);

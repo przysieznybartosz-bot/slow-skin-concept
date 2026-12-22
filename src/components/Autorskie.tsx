@@ -7,10 +7,10 @@ import { base, intro } from "../autorskieMeta";
 type Item = typeof items[number];
 const filters = [
   ["Wszystkie", items.map(t=>t.slug)],
-  ["Nawilżenie i bariera", ["barrier-repair","hydro-balance","atopic-balance","sensitive-balance"]],
+  ["Nawilżenie i bariera", ["barrier-repair","hydro-balance","meno-balance","atopic-balance","sensitive-balance"]],
   ["Rumień i wrażliwość", ["neuro-balance","rosacea-balance","sensitive-balance","demodex-balance","atopic-balance"]],
   ["Trądzik i łojotok", ["sebo-balance","young-balance","adult-balance","seboderm-balance","rosacea-balance"]],
-  ["Rewitalizacja", ["healthy-aging","zloty-lifting"]]
+  ["Rewitalizacja", ["healthy-aging","zloty-lifting","meno-balance"]]
 ] as const;
 
 function Art({item}:{item:Item}) {
@@ -77,7 +77,7 @@ export default function Autorskie({slug,book}:{slug?:string;book?:()=>void}){
       <div><a className="az-more" href={base}><ArrowLeft size={16}/> Wszystkie zabiegi</a>
       <h1>{item.title.startsWith("Slow Skin ")&&<i>Slow Skin<br/></i>}{item.title.replace("Slow Skin ","")}</h1>
       <p>{item.subtitle}</p>
-      <div className="az-meta">{facts['Czas trwania']||'Po kwalifikacji'} <b>·</b> {facts.Cena}</div>
+      {facts.Cena ? <div className="az-meta">{facts['Czas trwania']||'Po kwalifikacji'} <b>·</b> {facts.Cena}</div> : <div className="az-meta">Twarz · szyja · dekolt</div>}
       {booking}</div>
       <Art item={item}/>
     </div>
@@ -92,7 +92,7 @@ export default function Autorskie({slug,book}:{slug?:string;book?:()=>void}){
         <p className="az-keywords">{item.keywords}</p>
         {sections.map((s,i)=><section key={i} id={'opis-'+i}>
           {s.title&&<h2>{s.title}</h2>}
-          {s.title===item.infoTitle&&<dl>{Object.entries(facts).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+          {s.title&&s.title===item.infoTitle&&<dl>{Object.entries(facts).map(([k,v])=><div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
           {copy(s.body)}
         </section>)}
         {showMedia && <DemodexMedia/>}

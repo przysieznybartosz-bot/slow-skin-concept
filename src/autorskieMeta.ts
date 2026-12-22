@@ -74,6 +74,14 @@ export const therapies = [
     "image": "/autorskie/zloty-lifting.png"
   },
   {
+    "slug": "slow-skin-meno-balance",
+    "title": "Slow Skin Meno Balance",
+    "subtitle": "Pielęgnacja skóry w okresie perimenopauzy i menopauzy",
+    "image": "/autorskie/slow-skin-meno-balance.png",
+    "seoTitle": "Pielęgnacja skóry w menopauzie | Jelcz-Laskowice",
+    "seoDescription": "Poznaj Slow Skin Meno Balance w Jelczu-Laskowicach. Pielęgnacja twarzy, szyi i dekoltu dla kobiet w okresie perimenopauzy i po menopauzie."
+  },
+  {
     "slug": "slow-skin-healthy-aging",
     "title": "Slow Skin Healthy Aging",
     "subtitle": "Zaawansowana rewitalizacja i przebudowa skóry",
@@ -83,8 +91,8 @@ export const therapies = [
 export function therapyMeta(slug?:string){
   const t=therapies.find(x=>x.slug===slug);
   return {
-    title: (t?.title || "Autorskie zabiegi") + " | Slow Skin Concept · Jelcz-Laskowice",
-    description: t ? t.subtitle + ". Poznaj przebieg zabiegu " + t.title + ", wskazania oraz cenę w gabinecie Katarzyny Brzezińskiej w Jelczu-Laskowicach." : intro,
+    title: t?.seoTitle ?? (t?.title || "Autorskie zabiegi") + " | Slow Skin Concept · Jelcz-Laskowice",
+    description: t?.seoDescription ?? (t ? t.subtitle + ". Poznaj przebieg zabiegu " + t.title + ", wskazania oraz cenę w gabinecie Katarzyny Brzezińskiej w Jelczu-Laskowicach." : intro),
     image:t ? (t.image || "/logo.png") : therapies[0].image,
     path:base+(t?"/"+t.slug:"")
   }
