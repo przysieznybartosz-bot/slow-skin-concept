@@ -1,3 +1,7 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import Autorskie from "../src/components/Autorskie";
+import { therapies, therapyMeta } from "../src/autorskieMeta";
 import fs from "fs";
 import path from "path";
 import { ARTICLES } from "../src/data";
@@ -145,6 +149,24 @@ function main() {
   }
 
   console.log(`[generate-article-pages] Generated ${ARTICLES.length} static article HTML pages in dist/artykuly/`);
+
+  fs.mkdirSync(path.join(distDir, "autorskie-zabiegi"), {recursive:true});
+  for (const slug of [undefined, ...therapies.map(t=>t.slug)]) {
+    const meta = therapyMeta(slug);
+    const canonical = SITE_ORIGIN + meta.path;
+    const body = renderToStaticMarkup(React.createElement(Autorskie,{slug}));
+    let html = baseHtml.replace(/(<body\b[^>]*>[sS]*?)<noscript>[sS]*?<\/noscript>/i, "$1")
+      .replace(/<title>[sS]*?<\/title>/i, "<title>"+escapeHtmlText(meta.title)+"</title>")
+      .replace(/(<link\s+rel="canonical"\s+id="canonical-url"\s+href=")[^"]*"/i, '$1'+canonical+'"')
+      .replace('<div id="root"></div>',()=>'<div id="root"><main class="max-w-7xl mx-auto px-4 py-10">'+body+'</main></div>');
+    html=replaceMetaName(html,"description",meta.description);
+    for(const [key,value] of Object.entries({title:meta.title,description:meta.description,url:canonical,image:SITE_ORIGIN+meta.image})){
+      html=replaceMetaProperty(html,"og:"+key,value);
+      html=replaceMetaName(html,"twitter:"+key,value);
+    }
+    html=replaceMetaProperty(html,"og:image:alt",meta.title);
+    fs.writeFileSync(path.join(distDir,meta.path.slice(1)+".html"),html,"utf8");
+  }
 
   // Prerender canonical /skin-infuzion page with full readable initial HTML and exact SEO metadata
   const ogSkinInfuzionImage = `${SITE_ORIGIN}${SKIN_INFUZION_SEO.image}`;

@@ -110,6 +110,14 @@
       "destination": "/artykuly/art-hyperpigmentation-melasma.html"
     },
     {
+      "source": "/autorskie-zabiegi",
+      "destination": "/autorskie-zabiegi.html"
+    },
+    {
+      "source": "/autorskie-zabiegi/:slug",
+      "destination": "/autorskie-zabiegi/:slug.html"
+    },
+    {
       "source": "/skin-infuzion",
       "destination": "/skin-infuzion.html"
     },

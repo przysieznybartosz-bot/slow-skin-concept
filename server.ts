@@ -2136,6 +2136,13 @@ Nigdy nie zmyślaj innych identyfikatorów ani nie dopisuj linków zewnętrznych
   } else {
     const distPath = path.join(process.cwd(), "dist");
     app.use(express.static(distPath));
+    app.get(["/autorskie-zabiegi", "/autorskie-zabiegi/:slug"], (req, res, next) => {
+      const slug = req.params.slug;
+      if (slug && !/^[a-z0-9-]+$/.test(slug)) return next();
+      const page = path.join(distPath, "autorskie-zabiegi" + (slug ? "/" + slug : "") + ".html");
+      if (!fs.existsSync(page)) return next();
+      res.sendFile(page);
+    });
     app.get("/skin-infuzion", (_req, res) => {
       const skinPage = path.join(distPath, "skin-infuzion.html");
       if (fs.existsSync(skinPage)) {

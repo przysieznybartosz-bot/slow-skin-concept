@@ -1,0 +1,60 @@
+.az{color:var(--color-luxury-dark);padding-bottom:50px;--rule:#d8d2c4;--accent:#856535;--ink:#04251f}
+.az h1,.az h2,.az h3,.az-sign,.az-end a:last-child{font-family:var(--font-serif);font-weight:400;line-height:1.07;text-wrap:balance}
+.az h1{font-size:clamp(52px,5.45vw,84px);letter-spacing:-.043em;margin:19px 0}
+.az h1 i,.az small,.az-sign{color:var(--accent)}
+.az small,.az-more,.az-book button,.az-meta,.az-typography span{font:500 11px/1.6 var(--font-mono);text-transform:uppercase;letter-spacing:.13em}
+.az-intro,.az-hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:6%;padding:36px 2% 48px}
+.az-intro p:first-child{font-size:16px;line-height:1.8;font-weight:350}
+.az-sign{font-size:24px;font-style:italic;margin-top:12px}
+.az-filters,.az-caption,.az-end,.az-book button,.az-more,.az-end a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.az-filters{border-block:1px solid var(--rule);justify-content:flex-start;gap:8px 26px;flex-wrap:wrap;margin-bottom:32px}
+.az-filters small{margin-left:auto}
+.az-filters button{font-size:14px;padding:17px 0 15px;border-bottom:2px solid transparent;cursor:pointer}
+.az-filters button[aria-pressed=true],.az-filters button:hover{border-color:var(--accent);color:var(--accent)}
+.az-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 30px}
+.az-image,.az-typography{width:100%;aspect-ratio:1;height:auto;object-fit:contain;background:#f8f3ec}
+.az-typography{background:radial-gradient(ellipse at 90% 15%,#34584b,#092f29 74%);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff9ed;text-align:center}
+.az-typography small,.az-typography span{color:#e0cba6}
+.az-typography em{font:italic 400 clamp(44px,5vw,76px)/.96 var(--font-serif);margin:8% 0}
+.az-caption{margin:18px 0 7px}
+.az-caption h2,.az-end a:last-child{font-size:clamp(26px,2.4vw,36px)}
+.az-caption svg{color:var(--accent);transition:transform .25s}
+.az-card:hover svg{transform:translate(3px,-3px)}
+.az-card:hover h2,.az-more:hover,.az-end a:hover,.az-reader aside a:hover{color:var(--accent)}
+.az-card p{font-size:14px;color:#425650}
+.az-hero{padding:10px 4% 55px;border-bottom:1px solid var(--rule)}
+.az-hero h1{margin:32px 0 20px}
+.az-hero p{font:400 clamp(22px,2vw,30px)/1.22 var(--font-serif)}
+.az-meta{margin:24px 0;font-size:13px}
+.az-meta b{padding:0 12px;color:var(--accent)}
+.az-more,.az-book button{width:fit-content}
+.az-book button{background:var(--ink);color:white;cursor:pointer;gap:25px;padding:16px 25px;transition:background .2s}
+.az-book button:hover{background:#34584b}
+.az-book span{display:block;color:#546159;font-size:12px;margin-top:8px}
+.az-reader{display:grid;grid-template-columns:26% minmax(0,1fr);gap:9%;padding:58px 6%}
+.az-reader aside{position:sticky;top:104px;align-self:start;max-height:calc(100vh - 130px);overflow:auto;padding-right:15px}
+.az-reader aside small{display:block;margin-bottom:15px}
+.az-reader aside a{display:block;font-size:13px;line-height:1.45;border-top:1px solid var(--rule);padding:11px 0}
+.az-text{font-size:16px;line-height:1.85;font-weight:350}
+.az-text section{scroll-margin-top:110px}
+.az-text h2{font-size:clamp(32px,3vw,46px);margin:50px 0 22px;letter-spacing:-.02em}
+.az-text h3{font-size:27px;margin:26px 0 10px;font-weight:500;line-height:1.2}
+.az-text p,.az-text li,.az-text address{white-space:pre-line;margin-bottom:16px}
+.az-text .az-keywords{font:italic 400 26px/1.3 var(--font-serif);color:var(--accent);margin-bottom:24px}
+.az-text ul{list-style:disc;padding-left:22px;margin:18px 0 24px}
+.az-text li{margin-bottom:6px;padding-left:5px}
+.az-text li::marker{color:var(--accent)}
+.az-text dl{margin:20px 0 24px}
+.az-text dl div{display:grid;grid-template-columns:36% 1fr;gap:10px;border-bottom:1px solid var(--rule);padding:12px 0;font-size:15px}
+.az-text dt{font-weight:500}
+.az-text .az-more{border-bottom:1px solid var(--accent);padding-bottom:6px}
+.az-text .az-author{margin-top:30px;font-size:14px}
+.az-author::first-line{font:italic 26px/1.8 var(--font-serif)}
+.az-text address{font-size:14px;font-style:normal}
+.az-text address a{display:block;text-decoration:underline}
+.az-end{border-top:1px solid var(--rule);padding-top:32px}
+.az-jump{display:none}
+@media(max-width:1000px){.az-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.az-reader{display:block;padding:36px 4%}.az-reader aside{display:none}.az-jump{display:block;border-block:1px solid var(--rule);margin-bottom:24px;padding:12px 0}.az-jump summary{cursor:pointer;font-weight:500}.az-jump a{display:block;font-size:14px;padding:8px 0}.az-filters{gap:4px 16px}.az-hero{padding-inline:0}}
+@media(max-width:760px){.az-intro,.az-hero{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:0 0 28px}.az-intro h1{margin:12px 0 0}.az-filters{padding:10px 0;margin-bottom:22px}.az-filters button{font-size:13px;padding:5px 0}.az-filters small{display:none}.az-hero h1{margin:20px 0 12px}.az-meta{margin:16px 0}.az-reader{padding-inline:0}.az-end{align-items:flex-start;flex-direction:column;gap:24px}.az-hero .az-image{max-width:480px;margin:auto}.az-text dl div{font-size:14px;grid-template-columns:40% 1fr}}
+@media(max-width:560px){.az-grid{grid-template-columns:1fr;gap:34px}.az-caption{margin-top:12px}.az h1{font-size:clamp(44px,12vw,58px)}}
+@media(min-width:1024px) and (max-width:1199px){#header-phone-btn span{display:none}#header-phone-btn{padding:0;width:40px}#brand-logo img{max-width:155px}nav[aria-label="Nawigacja główna"]{gap:7px}}

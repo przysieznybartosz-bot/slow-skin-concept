@@ -1,3 +1,5 @@
+import { therapies } from "./autorskieMeta";
+import "./autorskie.css";
 import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from "react";
 import { motion, AnimatePresence, MotionConfig } from "motion/react";
 import { 
@@ -121,6 +123,7 @@ const BookingModal = lazy(() =>
 const ShopPage = lazy(() =>
   import("./components/ShopPage").then((m) => ({ default: m.ShopPage }))
 );
+const Autorskie = lazy(() => import("./components/Autorskie"));
 const SkinInfuzionPage = lazy(() =>
   import("./components/SkinInfuzionPage").then((m) => ({ default: m.SkinInfuzionPage }))
 );
@@ -480,7 +483,9 @@ const COMMON_PROBLEMS = [
 
 export default function App() {
   const initialRoute = useRef(parseCurrentRoute()).current;
-  const [activeTab, setActiveTab] = useState<"cover" | "journal" | "method" | "clinic" | "diagnose" | "account" | "shop" | "training" | "admin" | "legal" | "skin-infuzion">(initialRoute.tab);
+  const [activeTab, setActiveTab] = useState<"cover" | "journal" | "method" | "clinic" | "diagnose" | "account" | "shop" | "training" | "admin" | "legal" | "skin-infuzion" | "autorskie">(initialRoute.tab);
+  const [therapySlug, setTherapySlug] = useState(initialRoute.therapySlug);
+  const therapyName = therapies.find(t=>t.slug===therapySlug)?.title;
   const [legalDoc, setLegalDoc] = useState<LegalDocType>(initialRoute.legalDoc || "privacy");
   
   // Helper to set google translate cookie with proper secure iframe support (SameSite=None; Secure) and subdomains
@@ -697,6 +702,7 @@ export default function App() {
     const handlePopState = () => {
       const route = parseCurrentRoute();
       setActiveTab(route.tab);
+      setTherapySlug(route.therapySlug);
       if (route.legalDoc) {
         setLegalDoc(route.legalDoc);
       }
@@ -721,11 +727,12 @@ export default function App() {
   useEffect(() => {
     syncRoute({
       tab: activeTab,
+      therapySlug: activeTab === "autorskie" ? therapySlug : undefined,
       legalDoc: activeTab === "legal" ? legalDoc : undefined,
       treatmentSlug: selectedTreatment?.id,
       articleSlug: selectedArticle?.id
     });
-  }, [activeTab, legalDoc, selectedTreatment, selectedArticle]);
+  }, [activeTab, legalDoc, selectedTreatment, selectedArticle, therapySlug]);
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
@@ -3247,7 +3254,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
           </a>
 
           {/* Minimalist Editorial Navigation with Mega Menu Hover Triggers - Perfectly Centered & Spaced */}
-          <nav aria-label="Nawigacja główna" className="hidden lg:flex items-center justify-center gap-2.5 xl:gap-4 2xl:gap-9 h-full mx-auto px-1">
+          <nav aria-label="Nawigacja główna" className="hidden lg:flex items-center justify-center gap-2 xl:gap-3 2xl:gap-5 h-full mx-auto px-1">
             {/* 1. Problemy skóry */}
             <div 
               className="relative h-full flex items-center"
@@ -3276,6 +3283,8 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
               </button>
             </div>
 
+            <a href="/autorskie-zabiegi" aria-current={activeTab === "autorskie" ? "page" : undefined}
+              className="font-mono text-[9.5px] xl:text-[10px] 2xl:text-[11.5px] uppercase tracking-[0.06em] whitespace-nowrap leading-none border-b-2 border-transparent py-2 hover:border-luxury-gold aria-[current=page]:border-luxury-gold">Autorskie zabiegi</a>
             {/* 3. Metoda Autorska */}
             <a 
               href="/metodologia"
@@ -3345,7 +3354,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
             <a
               href="tel:793088854"
               className="hidden md:inline-flex px-2.5 xl:px-3 2xl:px-4 border border-luxury-sand text-[9.5px] xl:text-[10px] 2xl:text-[11px] tracking-[0.04em] xl:tracking-[0.07em] 2xl:tracking-[0.11em] font-mono text-luxury-dark hover:border-luxury-gold hover:text-luxury-gold transition-all duration-300 items-center gap-1.5 font-medium h-9 sm:h-10 justify-center whitespace-nowrap leading-none shrink-0"
-              id="header-phone-btn"
+              id="header-phone-btn" aria-label="Zadzwoń 793 088 854"
             >
               <Phone className="w-3.5 h-3.5 text-luxury-gold shrink-0 transition-transform duration-300" strokeWidth={1.3} />
               <span className="inline-block whitespace-nowrap leading-none">793 088 854</span>
@@ -4566,6 +4575,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                     <span className="font-mono text-[8px] text-white bg-luxury-gold px-2 py-0.5 uppercase tracking-widest font-medium">Strefa Klientki</span>
                   </button>
 
+                  <a className="flex items-center justify-between border-y border-luxury-gold/30 py-4 font-serif text-2xl" href="/autorskie-zabiegi">Autorskie zabiegi <span aria-hidden="true">↗</span></a>
                   {/* Menu "Problemy skóry" Accordion */}
                   <div className="border-b border-luxury-sand/30 pb-2 pt-1">
                     <button 
@@ -5295,6 +5305,10 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                 <span className="text-luxury-dark select-none uppercase font-medium">Metoda Autorska</span>
               )}
 
+              {activeTab === "autorskie" && <>
+                <a className="uppercase" href="/autorskie-zabiegi">Autorskie zabiegi</a>
+                {therapyName && <span>/ {therapyName}</span>}
+              </>}
               {activeTab === "skin-infuzion" && (
                 <span className="text-luxury-dark select-none uppercase font-medium">SKIN INFUZION™</span>
               )}
@@ -15805,6 +15819,20 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
             </motion.div>
           )}
 
+          {activeTab === "autorskie" && (
+            <Suspense fallback={<p>Ładowanie zabiegów…</p>}>
+              <Autorskie slug={therapySlug} book={() => {
+                const firstVisit = TREATMENTS.find(t => t.id === "skin-readiness");
+                if (!firstVisit) return;
+                setBookingTreatment(firstVisit);
+                setBookingConfirmed(false);
+                setBookingName("");
+                setBookingEmail("");
+                setBookingPhone("");
+                setBookingDate("");
+              }}/>
+            </Suspense>
+          )}
           {/* PODSTRONA REDAKCYJNA: SKIN INFUZION™ (/skin-infuzion) */}
           {activeTab === "skin-infuzion" && (
             <motion.div

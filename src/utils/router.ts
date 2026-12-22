@@ -1,3 +1,4 @@
+import {base, therapies, therapyMeta} from "../autorskieMeta";
 /**
  * SEO & History API Router for Slow Skin Concept
  * Manages clean canonical URLs, Googlebot crawlability, browser history (pushState/popstate),
@@ -32,7 +33,8 @@ export function getArticleFullUrl(articleOrId: string | { id: string }): string 
 }
 
 export interface RouteState {
-  tab: "cover" | "journal" | "method" | "clinic" | "diagnose" | "account" | "shop" | "training" | "admin" | "legal" | "skin-infuzion";
+  tab: "cover" | "journal" | "method" | "clinic" | "diagnose" | "account" | "shop" | "training" | "admin" | "legal" | "skin-infuzion" | "autorskie";
+  therapySlug?: string;
   legalDoc?: LegalDocType;
   treatmentSlug?: string | null;
   articleSlug?: string | null;
@@ -281,6 +283,9 @@ export function parseCurrentRoute(): RouteState {
   }
 
   // 7. Shop & SKIN INFUZION™ Editorial Page
+  if (path === base) return {tab:"autorskie"};
+  const therapy = therapies.find(t=>path===base+"/"+t.slug);
+  if (therapy) return {tab:"autorskie", therapySlug:therapy.slug};
   if (path === "/skin-infuzion") {
     return { tab: "skin-infuzion" };
   }
@@ -342,6 +347,7 @@ export function getPathForRoute(state: RouteState): string {
   if (state.tab === "diagnose") {
     return state.diagnoseSubTab === "barrierMap" ? "/paszport-skory" : "/diagnoza";
   }
+  if (state.tab === "autorskie") return therapyMeta(state.therapySlug).path;
   if (state.tab === "skin-infuzion") {
     return SKIN_INFUZION_SEO.path;
   }
@@ -468,6 +474,14 @@ export function updateSeoTags(
         pageTitle = "Analiza Potrzeb Skóry i Paszport Skóry | Slow Skin Concept";
         pageDesc = "Interaktywny analizator potrzeb skóry, mapa kondycji bariery hydrolipidowej oraz indywidualny plan pielęgnacji.";
         break;
+      case "autorskie": {
+        const meta = therapyMeta(state.therapySlug);
+        pageTitle = meta.title;
+        pageDesc = meta.description;
+        ogImage = SITE_ORIGIN + meta.image;
+        ogImageAlt = meta.title;
+        break;
+      }
       case "skin-infuzion":
         ogType = "article";
         pageTitle = SKIN_INFUZION_SEO.title;
