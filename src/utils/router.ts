@@ -1,3 +1,5 @@
+import { seriesGuide } from "../seriesGuide";
+import { skinReadinessVariantMeta } from "../components/SkinReadinessVariants";
 import {base, therapies, therapyMeta} from "../autorskieMeta";
 /**
  * SEO & History API Router for Slow Skin Concept
@@ -436,6 +438,7 @@ export function updateSeoTags(
     if (t) {
       pageTitle = `${t.title} — Monografia Zabiegu | Slow Skin Concept Jelcz-Laskowice`;
       pageDesc = `${t.title} (${t.subtitle || "Terapia Bionomiczna"}). ${t.focus || t.description.slice(0, 150)}... Czas: ${t.duration}, Cena: ${t.price}.`;
+      if (t.id === "skin-readiness") pageDesc = skinReadinessVariantMeta;
       ogImageAlt = `${t.title} — Instytut Zdrowej Skóry Slow Skin Concept`;
       if (t.image) {
         ogImage = t.image.startsWith("http") ? t.image : `${SITE_ORIGIN}${t.image}`;
@@ -447,6 +450,7 @@ export function updateSeoTags(
       ogType = "article";
       pageTitle = `${a.title} | Magazyn Wiedzy o Skórze Slow Skin Concept`;
       pageDesc = `${a.lead || a.title}. Artykuł autorstwa ${a.author}.`;
+      if (a.id === seriesGuide.id) { pageTitle = seriesGuide.title; pageDesc = seriesGuide.description; }
       ogImageAlt = a.title;
       if (a.image) {
         ogImage = a.image.startsWith("http") ? a.image : `${SITE_ORIGIN}${a.image}`;

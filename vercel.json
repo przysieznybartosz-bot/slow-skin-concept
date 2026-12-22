@@ -5,6 +5,9 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    { "source": "/zabiegi", "destination": "/zabiegi.html" },
+    { "source": "/zabiegi/skin-readiness", "destination": "/zabiegi/skin-readiness.html" },
+    { "source": "/artykuly/art-seria-zabiegow-przed-decyzja", "destination": "/artykuly/art-seria-zabiegow-przed-decyzja.html" },
     {
       "source": "/polityka-prywatnosci",
       "destination": "/index.html"

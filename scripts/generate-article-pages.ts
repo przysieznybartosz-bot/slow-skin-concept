@@ -1,10 +1,12 @@
+import { seriesGuide } from "../src/seriesGuide";
+import { SkinReadinessVariants, skinReadinessVariantMeta } from "../src/components/SkinReadinessVariants";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Autorskie from "../src/components/Autorskie";
 import { therapies, therapyMeta } from "../src/autorskieMeta";
 import fs from "fs";
 import path from "path";
-import { ARTICLES } from "../src/data";
+import { ARTICLES, TREATMENTS } from "../src/data";
 import { SKIN_INFUZION_ARTICLE, SKIN_INFUZION_SEO } from "../src/skinInfuzionContent";
 
 const SITE_ORIGIN = "https://slow-skin-concept.pl";
@@ -95,11 +97,37 @@ function main() {
   const outDir = path.join(distDir, "artykuly");
   fs.mkdirSync(outDir, { recursive: true });
 
+  
+  function putTreatmentPage(route: string, title: string, desc: string, body: string) {
+    const canonical = SITE_ORIGIN + route;
+    let html = baseHtml.replace(/(<body\b[^>]*>[\s\S]*?)<noscript>[\s\S]*?<\/noscript>/i,"$1");
+    html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>"+escapeHtmlText(title)+"</title>")
+      .replace(/(<link\s+rel="canonical"\s+id="canonical-url"\s+href=")[^"]*"/i, '$1'+canonical+'"')
+      .replace('<div id="root"></div>',()=>'<div id="root"><main class="mx-auto max-w-5xl space-y-5 px-4 py-8">'+body+'</main></div>');
+    html=replaceMetaName(html,"description",desc);
+    for(const [key,value] of Object.entries({title,description:desc,url:canonical})) {
+      html=replaceMetaProperty(html,"og:"+key,value);
+      html=replaceMetaName(html,"twitter:"+key,value);
+    }
+    const filename=path.join(distDir,route.slice(1)+".html");
+    fs.mkdirSync(path.dirname(filename),{recursive:true});
+    fs.writeFileSync(filename,html,"utf8");
+  }
+  putTreatmentPage("/zabiegi","Katalog Zabiegów i Pielęgnacji Skóry | Slow Skin Concept Jelcz-Laskowice",
+    "Kompleksowe menu zabiegowe: Acne Balance, Meso Remodeling, PST, Ceragem, Neurolifting, Sonaris Pro, Karboksyterapia i Peelingi Węglowe.",
+    '<h1 class="font-serif text-4xl">Katalog zabiegów i pielęgnacji skóry</h1><p>Instytut Zdrowej Skóry Slow Skin Concept, Jelcz-Laskowice.</p><ul class="grid gap-3 md:grid-cols-2">'+
+      TREATMENTS.map(t=>'<li class="border border-luxury-sand p-3"><a class="underline" href="/zabiegi/'+encodeURIComponent(t.id)+'">'+escapeHtmlText(t.title)+'</a></li>').join("")+'</ul>');
+  const readiness = TREATMENTS.find(t=>t.id==="skin-readiness");
+  if(!readiness) throw new Error("Missing Skin Readiness treatment");
+  putTreatmentPage("/zabiegi/skin-readiness",readiness.title+" — Monografia Zabiegu | Slow Skin Concept Jelcz-Laskowice",skinReadinessVariantMeta,
+    '<h1 class="font-serif text-4xl">'+escapeHtmlText(readiness.title)+'</h1><p>'+escapeHtmlText(readiness.description)+'</p>'+
+    renderToStaticMarkup(React.createElement(SkinReadinessVariants))+'<p><a class="underline" href="/zabiegi">Zobacz pozostałe zabiegi</a></p>');
+
   for (const article of ARTICLES) {
     const canonicalUrl = `${SITE_ORIGIN}/artykuly/${article.id}`;
-    const pageTitle = `${article.title} | Magazyn Wiedzy Bionomicznej Slow Skin Concept`;
+    const pageTitle = article.id === seriesGuide.id ? seriesGuide.title : `${article.title} | Magazyn Wiedzy Bionomicznej Slow Skin Concept`;
     const rawDesc = `${article.lead || article.title} — ${article.author}, Instytut Zdrowej Skóry Slow Skin Concept.`;
-    const pageDesc = rawDesc.length > 260 ? `${rawDesc.slice(0, 257).trim()}...` : rawDesc;
+    const pageDesc = article.id === seriesGuide.id ? seriesGuide.description : rawDesc.length > 260 ? `${rawDesc.slice(0, 257).trim()}...` : rawDesc;
 
     let imageRel = article.image || "/og-termolifting-rf-1200x630.jpg";
     if (imageRel.endsWith(".webp")) {
@@ -144,6 +172,10 @@ function main() {
     html = replaceMetaName(html, "twitter:description", pageDesc);
     html = replaceMetaName(html, "twitter:image", ogImage);
 
+    if(article.id===seriesGuide.id){
+      html=html.replace(/(<body\b[^>]*>[\s\S]*?)<noscript>[\s\S]*?<\/noscript>/i,"$1")
+        .replace('<div id="root"></div>',()=>'<div id="root"><main class="mx-auto max-w-4xl px-4 py-8"><article class="space-y-5"><h1 class="font-serif text-4xl">'+escapeHtmlText(seriesGuide.heading)+'</h1>'+seriesGuide.body+'</article></main></div>');
+    }
     const outPath = path.join(outDir, `${article.id}.html`);
     fs.writeFileSync(outPath, html, "utf-8");
   }

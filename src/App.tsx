@@ -1,3 +1,5 @@
+import { seriesGuide } from "./seriesGuide";
+import { SkinReadinessVariants, skinReadinessVariantAnchor } from "./components/SkinReadinessVariants";
 import { therapies } from "./autorskieMeta";
 import "./autorskie.css";
 import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from "react";
@@ -736,7 +738,7 @@ export default function App() {
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== "skin-infuzion-wprowadzenie") return;
+    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== "skin-infuzion-wprowadzenie" && id !== skinReadinessVariantAnchor && id !== "plan-po-pierwszej-wizycie" && id !== "karta-decyzji") return;
     const frame = window.requestAnimationFrame(() => {
       document.getElementById(id)?.scrollIntoView();
     });
@@ -8642,7 +8644,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         }}
                         className="space-y-4 text-sm text-luxury-dark/95 font-light leading-relaxed"
                       >
-                        {selectedArticle.content.map((paragraph, index) => (
+                        {selectedArticle.id === seriesGuide.id ? <div className="space-y-4" dangerouslySetInnerHTML={{ __html: seriesGuide.body }} /> : selectedArticle.content.map((paragraph, index) => (
                           <p key={index} dangerouslySetInnerHTML={{ __html: paragraph }} />
                         ))}
                       </div>
@@ -13468,6 +13470,8 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                   <Suspense fallback={null}>
                     <TreatmentFAQ faqList={selectedTreatment.faq || []} />
                   </Suspense>
+
+                  {selectedTreatment.id === "skin-readiness" && <SkinReadinessVariants/>}
 
                   {/* Bottom booking CTA board */}
                   <div className="border-2 border-luxury-gold p-8 md:p-12 text-center bg-white space-y-6 max-w-2xl mx-auto shadow-sm">

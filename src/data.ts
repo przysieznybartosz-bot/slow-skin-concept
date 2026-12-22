@@ -1,3 +1,4 @@
+import { seriesGuide } from "./seriesGuide";
 import { Treatment, MagazineArticle, Review } from "./types";
 
 export const TREATMENTS: Treatment[] = [
@@ -2270,6 +2271,7 @@ export const TREATMENTS: Treatment[] = [
 ];
 
 export const ARTICLES: MagazineArticle[] = [
+  { id:seriesGuide.id, title:seriesGuide.heading, category:"Wiedza o skórze", author:"Redakcja Slow Skin Concept", readingTime:"3 min", lead:seriesGuide.description, content:[], quote:"" },
   {
     id: "art-slow-skin-philosophy",
     title: "Filozofia Slow Skin: Dlaczego skóra pragnie mądrej regeneracji zamiast agresywnej stymulacji",
