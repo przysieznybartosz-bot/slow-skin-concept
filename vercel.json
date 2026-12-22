@@ -5,6 +5,11 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
+    {"source": "/zabiegi/videokonsultacja", "destination": "/zabiegi/videokonsultacja.html"},
+    {"source": "/zabiegi/hifu-lifting", "destination": "/zabiegi/hifu-lifting.html"},
+    {"source": "/artykuly", "destination": "/artykuly.html"},
+    {"source": "/metodologia", "destination": "/metodologia.html"},
+    {"source": "/metoda", "destination": "/metodologia.html"},
     { "source": "/zabiegi", "destination": "/zabiegi.html" },
     { "source": "/zabiegi/skin-readiness", "destination": "/zabiegi/skin-readiness.html" },
     { "source": "/artykuly/art-seria-zabiegow-przed-decyzja", "destination": "/artykuly/art-seria-zabiegow-przed-decyzja.html" },

@@ -483,8 +483,17 @@ const COMMON_PROBLEMS = [
   }
 ];
 
-export default function App() {
-  const initialRoute = useRef(parseCurrentRoute()).current;
+type StaticPublicViews = {
+  TreatmentFAQ: React.ComponentType<React.ComponentProps<typeof TreatmentFAQ>>;
+  FacialTreatmentsPage: React.ComponentType<React.ComponentProps<typeof FacialTreatmentsPage>>;
+  MethodPage: React.ComponentType<React.ComponentProps<typeof MethodPage>>;
+};
+
+export default function App({ staticRoute, staticViews }: { staticRoute?: ReturnType<typeof parseCurrentRoute>; staticViews?: StaticPublicViews } = {}) {
+  const PublicTreatmentFAQ = staticViews?.TreatmentFAQ ?? TreatmentFAQ;
+  const PublicCatalogue = staticViews?.FacialTreatmentsPage ?? FacialTreatmentsPage;
+  const PublicMethod = staticViews?.MethodPage ?? MethodPage;
+  const initialRoute = useRef(staticRoute ?? parseCurrentRoute()).current;
   const [activeTab, setActiveTab] = useState<"cover" | "journal" | "method" | "clinic" | "diagnose" | "account" | "shop" | "training" | "admin" | "legal" | "skin-infuzion" | "autorskie">(initialRoute.tab);
   const [therapySlug, setTherapySlug] = useState(initialRoute.therapySlug);
   const therapyName = therapies.find(t=>t.slug===therapySlug)?.title;
@@ -739,10 +748,41 @@ export default function App() {
   useEffect(() => {
     const id = window.location.hash.slice(1);
     if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== "skin-infuzion-wprowadzenie" && id !== skinReadinessVariantAnchor && id !== "plan-po-pierwszej-wizycie" && id !== "karta-decyzji") return;
-    const frame = window.requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView();
+    let frame = window.requestAnimationFrame(align);
+    function align() {
+      if (window.location.hash === "#" + id) {
+        document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    }
+
+    // Only the two restored first-visit anchors need a second alignment after
+    // the larger clinic layout settles. Never fight an intentional user scroll.
+    if (id !== skinReadinessVariantAnchor && id !== "plan-po-pierwszej-wizycie") {
+      return () => window.cancelAnimationFrame(frame);
+    }
+    const observer = new ResizeObserver(() => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(align);
     });
-    return () => window.cancelAnimationFrame(frame);
+    const main = document.querySelector("main");
+    if (main) observer.observe(main);
+    const stop = () => {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("load", align);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    };
+    window.addEventListener("load", align, { once: true });
+    window.addEventListener("wheel", stop, { passive: true, once: true });
+    window.addEventListener("touchstart", stop, { passive: true, once: true });
+    window.addEventListener("keydown", stop, { once: true });
+    const timeout = window.setTimeout(stop, 2500);
+    return () => {
+      window.clearTimeout(timeout);
+      stop();
+    };
   }, [activeTab]);
 
   // Track window scroll to smoothly elevate sticky header
@@ -7571,7 +7611,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
 
                     <div className="border border-luxury-sand p-4 md:p-6 bg-white/40 rounded-none shadow-xs text-left">
                       <Suspense fallback={<div className="py-8 text-center font-mono text-xs text-luxury-dark/70">Ładowanie pytań FAQ...</div>}>
-                        <TreatmentFAQ faqList={harvestedFaqs} />
+                        <PublicTreatmentFAQ faqList={harvestedFaqs} />
                       </Suspense>
                     </div>
                   </div>
@@ -8997,7 +9037,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
               id="tab-method"
             >
               <Suspense fallback={<div className="py-16 text-center font-mono text-xs uppercase tracking-widest text-luxury-gold">Ładowanie metody autorskiej...</div>}>
-                <MethodPage 
+                <PublicMethod
                   onLinkClick={handleLinkClick} 
                   onOpenBooking={(treatment) => handleOpenBooking(treatment)} 
                 />
@@ -13468,7 +13508,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
 
                   {/* Treatment FAQ Accordion Section */}
                   <Suspense fallback={null}>
-                    <TreatmentFAQ faqList={selectedTreatment.faq || []} />
+                    <PublicTreatmentFAQ faqList={selectedTreatment.faq || []} />
                   </Suspense>
 
                   {selectedTreatment.id === "skin-readiness" && <SkinReadinessVariants/>}
@@ -13526,7 +13566,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
               ) : (
                 /* MAIN CLINICAL TREATMENTS LIST PAGE (LIST OF ALL THERAPIES) */
                 <Suspense fallback={<div className="py-16 text-center font-mono text-xs uppercase tracking-widest text-luxury-gold">Ładowanie katalogu zabiegów...</div>}>
-                  <FacialTreatmentsPage
+                  <PublicCatalogue
                     treatments={TREATMENTS}
                     selectedCategory={selectedTreatmentCategory}
                     onSelectCategory={(cat) => setSelectedTreatmentCategory(cat as any)}

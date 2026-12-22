@@ -410,27 +410,16 @@ export function syncRoute(
 /**
  * Dynamically updates document title, meta description, canonical link, and OpenGraph tags
  */
-export function updateSeoTags(
+export function getRouteMetadata(
   state: RouteState,
   custom?: { title?: string; description?: string; image?: string }
 ) {
-  if (typeof document === "undefined") return;
-
   let pageTitle = "Instytut Zdrowej Skóry Slow Skin Concept — Biologiczna Terapia Skóry Jelcz-Laskowice";
   let pageDesc = "Instytut Zdrowej Skóry Slow Skin Concept w Jelczu-Laskowicach (k. Wrocławia). Biologiczna terapia skóry, odbudowa bariery hydrolipidowej i autorski Neurolifting.";
   let ogImage = `${SITE_ORIGIN}/og-termolifting-rf-1200x630.jpg`;
   let ogType = "website";
   let ogImageAlt = "Termolifting mikroigłowy RF — Instytut Zdrowej Skóry Slow Skin Concept";
   const canonicalUrl = `${SITE_ORIGIN}${getPathForRoute(state)}`;
-
-  // Set robots meta tag - ensure admin is NEVER indexed
-  let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
-  if (!robotsMeta) {
-    robotsMeta = document.createElement("meta");
-    robotsMeta.name = "robots";
-    document.head.appendChild(robotsMeta);
-  }
-  robotsMeta.content = state.tab === "admin" ? "noindex, nofollow, noarchive" : "index, follow, max-image-preview:large";
 
   // Find details if treatment or article
   if (state.treatmentSlug) {
@@ -529,6 +518,25 @@ export function updateSeoTags(
   if (custom?.title) pageTitle = custom.title;
   if (custom?.description) pageDesc = custom.description;
   if (custom?.image) ogImage = custom.image;
+
+  return { pageTitle, pageDesc, ogImage, ogType, ogImageAlt, canonicalUrl };
+}
+
+export function updateSeoTags(
+  state: RouteState,
+  custom?: { title?: string; description?: string; image?: string }
+) {
+  if (typeof document === "undefined") return;
+  const { pageTitle, pageDesc, ogImage, ogType, ogImageAlt, canonicalUrl } = getRouteMetadata(state, custom);
+
+  // Set robots meta tag - ensure admin is NEVER indexed
+  let robotsMeta = document.querySelector('meta[name="robots"]') as HTMLMetaElement | null;
+  if (!robotsMeta) {
+    robotsMeta = document.createElement("meta");
+    robotsMeta.name = "robots";
+    document.head.appendChild(robotsMeta);
+  }
+  robotsMeta.content = state.tab === "admin" ? "noindex, nofollow, noarchive" : "index, follow, max-image-preview:large";
 
   // Set document title
   document.title = pageTitle;
