@@ -5368,6 +5368,10 @@
         "Poznaj SKIN INFUZION™"
       ],
       [
+        "facts",
+        ""
+      ],
+      [
         "h3",
         "Biologiczna równowaga. Piękno, które trwa."
       ],
@@ -5385,8 +5389,12 @@
       ]
     ],
     "cta": "Umów konsultację",
-    "facts": {},
-    "infoTitle": ""
+    "facts": {
+      "Obszar zabiegowy": "Twarz, szyja i dekolt",
+      "Czas trwania": "90 minut",
+      "Cena": "od 400 zł"
+    },
+    "infoTitle": "Informacje o zabiegu"
   },
   {
     "slug": "slow-skin-healthy-aging",
