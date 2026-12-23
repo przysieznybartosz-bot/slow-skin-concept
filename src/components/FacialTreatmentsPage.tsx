@@ -56,6 +56,37 @@ export const FacialTreatmentsPage: React.FC<FacialTreatmentsPageProps> = ({
   getEffectiveTreatmentImage,
   onEditImage
 }) => {
+  React.useEffect(() => {
+    const id = "oczyszczanie-wodorowe-a-oksybrazja";
+    if (window.location.hash !== "#" + id) return;
+    let frame = window.requestAnimationFrame(align);
+    function align() {
+      if (window.location.hash === "#" + id) {
+        document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "instant" });
+      }
+    }
+    const observer = new ResizeObserver(() => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(align);
+    });
+    const main = document.querySelector("main");
+    if (main) observer.observe(main);
+    function stop() {
+      observer.disconnect();
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("load", align);
+      window.removeEventListener("wheel", stop);
+      window.removeEventListener("touchstart", stop);
+      window.removeEventListener("keydown", stop);
+    }
+    window.addEventListener("load", align, { once: true });
+    window.addEventListener("wheel", stop, { passive: true, once: true });
+    window.addEventListener("touchstart", stop, { passive: true, once: true });
+    window.addEventListener("keydown", stop, { once: true });
+    const timeout = window.setTimeout(stop, 2500);
+    return () => { window.clearTimeout(timeout); stop(); };
+  }, []);
+
   // 7 Terapii skóry według potrzeb
   const problemTherapies = [
     {
@@ -707,6 +738,17 @@ export const FacialTreatmentsPage: React.FC<FacialTreatmentsPageProps> = ({
             </div>
           ))}
         </div>
+
+        <section id="oczyszczanie-wodorowe-a-oksybrazja" aria-labelledby="oczyszczanie-wodorowe-a-oksybrazja-title" className="scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-4 sm:p-6 space-y-4 text-sm leading-relaxed">
+          <h2 id="oczyszczanie-wodorowe-a-oksybrazja-title" className="font-serif text-2xl">Czy oczyszczanie wodorowe i oksybrazja to to samo?</h2>
+          <p><strong>Nie. W katalogu Slow Skin Concept oczyszczanie wodorowe i oksybrazja to dwie osobne pozycje.</strong> Pierwsza jest opisana jako hydropeeling. Druga łączy etap tlenowo-solny z infuzją tlenową. Nie porównuj ich po samym słowie „oczyszczanie”. Sprawdź, jakie czynności obejmuje konkretna wizyta.</p>
+          <table className="w-full table-fixed border-collapse text-left text-xs sm:text-sm break-words">
+            <thead><tr><th scope="col" className="border border-luxury-sand p-2">Nazwa w katalogu</th><th scope="col" className="border border-luxury-sand p-2">Co mówi opis</th><th scope="col" className="border border-luxury-sand p-2">O co dopytać</th></tr></thead>
+            <tbody><tr><th scope="row" className="border border-luxury-sand p-2">Oczyszczanie wodorowe</th><td className="border border-luxury-sand p-2">Wieloetapowy hydropeeling.</td><td className="border border-luxury-sand p-2">Jakie kroki oprócz hydropeelingu wchodzą w wybrany wariant?</td></tr><tr><th scope="row" className="border border-luxury-sand p-2">Oksybrazja tlenowa z infuzją</th><td className="border border-luxury-sand p-2">Etap tlenowo-solny i osobny etap infuzji.</td><td className="border border-luxury-sand p-2">Czy porównywana oferta obejmuje oba kroki, czy samą oksybrazję?</td></tr></tbody>
+          </table>
+          <p><strong>Przykład:</strong> jeden gabinet podaje „oksybrazja”, a drugi „oksybrazja z infuzją”. Nazwy są podobne, ale niekoniecznie opisują ten sam zakres. Zanim porównasz cenę, zapytaj: „Które etapy są w wybranym wariancie, a które można dobrać osobno?”. Jeżeli w opisie pojawia się też maska, peeling lub inny dodatek, sprawdź, czy jest częścią wizyty, czy opcją.</p>
+          <p>Porównanie opisuje zakres usług, nie rozstrzyga, który zabieg będzie odpowiedni dla Twojej skóry. <a className="underline underline-offset-4" href="https://slow-skin-concept.pl/zabiegi#obszar-3-technologie">Wróć do katalogu technologii Slow Skin Concept</a> lub <a className="underline underline-offset-4" href="https://slow-skin-concept.pl/zabiegi/skin-readiness">sprawdź, jak wygląda pierwsza wizyta</a>.</p>
+        </section>
 
         <div className="p-4 border border-luxury-gold/30 bg-luxury-gold/5 rounded-sm text-xs text-luxury-dark font-light leading-relaxed">
           <p>
