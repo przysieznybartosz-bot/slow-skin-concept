@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import { getLiveAvailableSlots } from "../../src/server/googleCalendarBackend.js";
+import { toPublicSlotsResponse, PUBLIC_SLOTS_SYNC_ERROR } from "../../src/server/publicCalendarSlots.js";
 
 function sendJson(res: ServerResponse | any, status: number, data: any) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
@@ -67,15 +68,15 @@ export default async function handler(req: IncomingMessage | any, res: ServerRes
 
     // If Google Calendar call failed and day is a weekday (needs real synchronization)
     if (!result.success && result.status === "sync_error") {
-      return sendJson(res, 503, result);
+      return sendJson(res, 503, toPublicSlotsResponse(result));
     }
 
-    return sendJson(res, 200, result);
+    return sendJson(res, 200, toPublicSlotsResponse(result));
   } catch (err: any) {
     return sendJson(res, 500, {
       success: false,
       status: "sync_error",
-      error: err.message || "Błąd generowania slotów kalendarza.",
+      error: PUBLIC_SLOTS_SYNC_ERROR,
       googleCalendarSynced: false,
       lastSuccessfulSyncAt: null,
       slots: [],

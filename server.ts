@@ -34,6 +34,7 @@ import {
   recordSuccessfulLogin,
 } from "./src/server/adminAuth.js";
 import { executeBookingWorkflow } from "./src/server/bookingWorkflow.js";
+import { toPublicSlotsResponse, PUBLIC_SLOTS_SYNC_ERROR } from "./src/server/publicCalendarSlots.js";
 
 dotenv.config();
 
@@ -899,15 +900,15 @@ async function startServer() {
 
       // Return 503 if Google Calendar query failed on a working day or calendar not verified
       if (!result.success || result.status === "sync_error" || !result.googleCalendarSynced) {
-        return res.status(503).json(result);
+        return res.status(503).json(toPublicSlotsResponse(result));
       }
 
-      res.json(result);
+      res.json(toPublicSlotsResponse(result));
     } catch (e: any) {
       res.status(500).json({
         success: false,
         status: "sync_error",
-        error: e.message || "Błąd generowania slotów kalendarza.",
+        error: PUBLIC_SLOTS_SYNC_ERROR,
         googleCalendarSynced: false,
         lastSuccessfulSyncAt: null,
         slots: [],

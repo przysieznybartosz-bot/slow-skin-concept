@@ -747,7 +747,7 @@ export default function App({ staticRoute, staticViews }: { staticRoute?: Return
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== "skin-infuzion-wprowadzenie" && id !== skinReadinessVariantAnchor && id !== "plan-po-pierwszej-wizycie" && id !== "karta-decyzji") return;
+    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== "zdjecia-do-videokonsultacji" && id !== "skin-infuzion-wprowadzenie" && id !== skinReadinessVariantAnchor && id !== "plan-po-pierwszej-wizycie" && id !== "karta-decyzji") return;
     let frame = window.requestAnimationFrame(align);
     function align() {
       if (window.location.hash === "#" + id) {
@@ -9123,6 +9123,28 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         <div className="mt-6 grid gap-3 md:grid-cols-2">
                           <article className="rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark"><h3 className="mb-2 font-serif text-xl">Online: rozmowa o pielęgnacji</h3><p className="text-sm leading-relaxed">To dobry początek, jeśli masz pytania o swoją rutynę, ale mieszkasz daleko od gabinetu. Podczas rozmowy omówisz kosmetyki, nawyki i plan dalszej pielęgnacji.</p></article>
                           <article className="rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark"><h3 className="mb-2 font-serif text-xl">W gabinecie: rozmowa i ocena na miejscu</h3><p className="text-sm leading-relaxed">Pierwsza wizyta obejmuje rozmowę i bezpośrednią ocenę skóry. Ewentualny zabieg zależy od jej aktualnej kondycji. Nie musisz wybierać go przed przyjściem.</p><a className="mt-4 inline-block text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href="/pierwsza-wizyta-diagnostyka-skory/">Porównaj z zakresem pierwszej wizyty w gabinecie</a></article>
+                        </div>
+                      </section>
+                    )}
+
+                    {selectedTreatment.id === "videokonsultacja" && (
+                      <section id="zdjecia-do-videokonsultacji" aria-labelledby="zdjecia-do-videokonsultacji-tytul" className="order-last col-span-full scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-5 sm:p-8">
+                        <h2 id="zdjecia-do-videokonsultacji-tytul" className="font-serif text-3xl leading-tight text-luxury-dark">Jak zrobić zdjęcia skóry do konsultacji kosmetologicznej online?</h2>
+                        <div className="mt-3 max-w-3xl space-y-4 text-sm leading-relaxed text-luxury-dark">
+                          <p>Przygotuj czytelne zdjęcia twarzy bez makijażu i filtrów: od przodu, z lewego oraz z prawego profilu. Jeśli chcesz pokazać konkretny obszar, dodaj ostre zbliżenie, na którym widać również kawałek otaczającej go skóry. Wykonaj fotografie w równomiernym świetle, najlepiej w pobliżu okna. Nie potrzebujesz specjalistycznego aparatu.</p>
+                          <div>
+                            <p><strong>Prosta kontrola przed spotkaniem:</strong></p>
+                            <ul className="mt-2 list-disc space-y-2 pl-5">
+                              <li>Wyłącz tryby upiększania i nie poprawiaj kolorów zdjęcia.</li>
+                              <li>Ustaw się twarzą do źródła światła; unikaj cieni, odblasków i prześwietlenia.</li>
+                              <li>Sprawdź zdjęcie na ekranie: czy widać wyraźnie wygląd skóry, a nie tylko zarys twarzy? Jeśli nie, powtórz kadr.</li>
+                              <li>Gdy problem pojawia się tylko czasami, zanotuj datę i okoliczności już istniejącego zdjęcia. Nie próbuj specjalnie wywoływać reakcji ani zmieniać zaleconego leczenia przed rozmową.</li>
+                            </ul>
+                          </div>
+                          <p><strong>Przykład:</strong> na zdjęciu wykonanym przy oknie rano nie widać zaczerwienienia, o którym chcesz porozmawiać. Masz jednak wcześniejszą fotografię, na której było widoczne. Przygotuj oba zdjęcia i zapisz, kiedy powstały, oraz co wtedy czułaś lub czułeś. To punkt wyjścia do rozmowy, a nie samodzielny test przyczyny reakcji. Różnice w oświetleniu mogą zmieniać wygląd koloru.</p>
+                          <p>Zdjęcia są osobiste. Przekazuj je tylko sposobem wcześniej uzgodnionym z gabinetem; nie umieszczaj ich w publicznych komentarzach ani nie korzystaj z przypadkowych formularzy do udostępniania plików. Zdjęcie i rozmowa o pielęgnacji nie zastępują badania lekarskiego. Jeśli niepokoi Cię nowa lub szybko zmieniająca się zmiana skórna, zwróć się do dermatologa.</p>
+                          <p>Jeżeli zamiast rozmowy online potrzebujesz bezpośredniej oceny skóry i możliwości dobrania zakresu pielęgnacji gabinetowej na miejscu, <a className="font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4" href="/zabiegi/skin-readiness">porównaj zakres pierwszej wizyty SKIN READINESS w Jelczu-Laskowicach</a>.</p>
+                          <p>Źródło technicznych wskazówek do fotografii: <a className="underline underline-offset-4 focus-visible:outline focus-visible:outline-2" href="https://www.aad.org/public/fad/digital-health/taking-pictures-skin">American Academy of Dermatology – jak robić zdjęcia skóry</a> i <a className="underline underline-offset-4 focus-visible:outline focus-visible:outline-2" href="https://www.aad.org/public/fad/digital-health/telemedicine/prepare-appointment">przygotowanie do spotkania na odległość</a>.</p>
                         </div>
                       </section>
                     )}

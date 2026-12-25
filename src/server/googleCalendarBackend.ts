@@ -349,12 +349,12 @@ export async function fetchGoogleBusyIntervals(
     for (const calId of calendarIds) {
       const calData = response.data.calendars?.[calId];
       if (!calData) {
-        console.warn(`[GoogleCalendarBackend] Kalendarz ${calId} nie został zwrócony w FreeBusy.`);
+        console.warn("[GoogleCalendarBackend] FreeBusy missing calendar response.");
         continue;
       }
       if (calData.errors && calData.errors.length > 0) {
         const errMsg = calData.errors.map((e) => e.reason).join(", ");
-        console.warn(`[GoogleCalendarBackend] Błąd kalendarza ${calId} w FreeBusy: ${errMsg}`);
+        console.warn("[GoogleCalendarBackend] FreeBusy calendar error.");
         // If the primary treatment calendar fails with error, report it
         if (calId === (process.env.GOOGLE_CALENDAR_ID || SALON_TREATMENTS_CALENDAR_ID)) {
           throw new Error(`Błąd kalendarza zabiegowego (${calId}): ${errMsg}`);
@@ -369,7 +369,7 @@ export async function fetchGoogleBusyIntervals(
       }
     }
   } catch (fbErr: any) {
-    console.error(`[GoogleCalendarBackend] Błąd zapytania FreeBusy:`, fbErr.message);
+    console.error("[GoogleCalendarBackend] FreeBusy request failed.");
     throw fbErr;
   }
 
@@ -391,12 +391,11 @@ export async function fetchGoogleBusyIntervals(
         for (const evt of items) {
           if (evt.status === "cancelled") continue;
 
-          const summary = evt.summary || "(brak tytułu)";
           const isTransparent = evt.transparency === "transparent";
 
           // If event is marked "transparent" (Free / Wolny in Google UI)
           if (isTransparent) {
-            const notice = `Wydarzenie "${summary}" (${dateStr}) w kalendarzu ${calId} ma status 'Wolny' (transparency=transparent).`;
+            const notice = "Wydarzenie ma status Wolny (transparency=transparent).";
             console.warn(`[GoogleCalendarBackend] ${notice}`);
             discrepancies.push(notice);
           }
@@ -428,7 +427,7 @@ export async function fetchGoogleBusyIntervals(
       } while (pageToken);
     }
   } catch (evErr: any) {
-    console.warn(`[GoogleCalendarBackend] Ostrzeżenie events.list dla ${dateStr}:`, evErr.message);
+    console.warn("[GoogleCalendarBackend] events.list request failed.");
     // Non-fatal if FreeBusy already succeeded, but log it
   }
 
@@ -712,7 +711,7 @@ export async function getLiveAvailableSlots(
 
     return result;
   } catch (err: any) {
-    console.error(`[GoogleCalendarBackend] Błąd weryfikacji dostępności dla ${dateStr}:`, err.message);
+    console.error("[GoogleCalendarBackend] Availability verification failed.");
 
     // CRITICAL: NEVER return synthetic/mock free slots when Google Calendar fails!
     // Returning 0 slots with status "sync_error" ensures no collisions or unconfirmed bookings can be made.
