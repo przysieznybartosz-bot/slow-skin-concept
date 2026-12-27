@@ -1,5 +1,5 @@
 import { seriesGuide } from "./seriesGuide";
-import { SkinReadinessVariants, skinReadinessVariantAnchor } from "./components/SkinReadinessVariants";
+import { SkinReadinessVariants, skinReadinessVariantAnchor, skinReadinessChangeAnchor } from "./components/SkinReadinessVariants";
 import { therapies } from "./autorskieMeta";
 import "./autorskie.css";
 import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from "react";
@@ -747,7 +747,7 @@ export default function App({ staticRoute, staticViews }: { staticRoute?: Return
 
   useEffect(() => {
     const id = window.location.hash.slice(1);
-    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== "zdjecia-do-videokonsultacji" && id !== "skin-infuzion-wprowadzenie" && id !== skinReadinessVariantAnchor && id !== "plan-po-pierwszej-wizycie" && id !== "karta-decyzji") return;
+    if (id !== "przed-pierwsza-konsultacja" && id !== "online-czy-gabinet" && id !== "zdjecia-do-videokonsultacji" && id !== "skin-infuzion-wprowadzenie" && id !== skinReadinessChangeAnchor && id !== skinReadinessVariantAnchor && id !== "plan-po-pierwszej-wizycie" && id !== "karta-decyzji") return;
     let frame = window.requestAnimationFrame(align);
     function align() {
       if (window.location.hash === "#" + id) {
@@ -755,9 +755,9 @@ export default function App({ staticRoute, staticViews }: { staticRoute?: Return
       }
     }
 
-    // Only the two restored first-visit anchors need a second alignment after
+    // The first-visit anchors need a second alignment after
     // the larger clinic layout settles. Never fight an intentional user scroll.
-    if (id !== skinReadinessVariantAnchor && id !== "plan-po-pierwszej-wizycie") {
+    if (id !== skinReadinessChangeAnchor && id !== skinReadinessVariantAnchor && id !== "plan-po-pierwszej-wizycie") {
       return () => window.cancelAnimationFrame(frame);
     }
     const observer = new ResizeObserver(() => {
@@ -8301,7 +8301,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                 <span className="font-mono text-[9px] tracking-widest text-luxury-gold uppercase flex items-center justify-center gap-2">
                   <BookOpen className="w-3.5 h-3.5" /> Biblioteka Wiedzy i Stylu
                 </span>
-                <h1 className="font-serif text-4xl md:text-5xl font-light">Ekspercki Magazyn Slow Skin</h1>
+                {selectedArticle ? <p className="font-serif text-4xl md:text-5xl font-light">Ekspercki Magazyn Slow Skin</p> : <h1 className="font-serif text-4xl md:text-5xl font-light">Ekspercki Magazyn Slow Skin</h1>}
                 <p className="text-sm text-luxury-dark/95 font-light leading-relaxed">
                   Ciekawe artykuły, wskazówki pielęgnacyjne i wiedza przybliżające naturalne funkcjonowanie zdrowej skóry.
                 </p>
@@ -8574,7 +8574,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         <span className="text-luxury-dark/95 font-medium">{selectedArticle.category}</span>
                       </div>
                       
-                      <h2 className="font-serif text-3xl md:text-4xl font-light leading-snug">{selectedArticle.title}</h2>
+                      <h1 className="font-serif text-3xl md:text-4xl font-light leading-snug">{selectedArticle.title}</h1>
 
                       {/* Direct Shareable Article URL Bar */}
                       <div className="bg-luxury-cream/35 border border-luxury-sand/60 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -8669,6 +8669,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                       {/* Introductory Body */}
                       <div 
                         onClick={(e) => {
+                          if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                           const target = e.target as HTMLElement;
                           const anchor = target.closest("a");
                           if (anchor) {
@@ -8677,7 +8678,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                               const cleanHref = href.trim();
                               if (cleanHref.startsWith("/") || cleanHref === "cal-com" || cleanHref === "rezerwacja-online" || cleanHref === "ai-analiza") {
                                 e.preventDefault();
-                                handleLinkClick(cleanHref);
+                                handleLinkClick(anchor.getAttribute("data-article-action") === "analysis" && cleanHref === "/diagnoza" ? "ai-analiza" : cleanHref);
                               }
                             }
                           }
@@ -8797,6 +8798,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                               </h3>
                               <div 
                                 onClick={(e) => {
+                                  if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
                                   const target = e.target as HTMLElement;
                                   const anchor = target.closest("a");
                                   if (anchor) {
@@ -8805,7 +8807,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                                       const cleanHref = href.trim();
                                       if (cleanHref.startsWith("/") || cleanHref === "cal-com" || cleanHref === "rezerwacja-online" || cleanHref === "ai-analiza") {
                                         e.preventDefault();
-                                        handleLinkClick(cleanHref);
+                                        handleLinkClick(anchor.getAttribute("data-article-action") === "analysis" && cleanHref === "/diagnoza" ? "ai-analiza" : cleanHref);
                                       }
                                     }
                                   }

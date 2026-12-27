@@ -2097,6 +2097,18 @@ Nigdy nie zmyślaj innych identyfikatorów ani nie dopisuj linków zewnętrznych
     res.type("text/html").send(`google-site-verification: ${filename}`);
   });
 
+  // Three approved legacy aliases: the same permanent destinations as Vercel.
+  for (const [source, destination] of [
+    ["/baza-wiedzy/jak-odbudowac-bariere-hydrolipidowa", "/artykuly/art-hydrolipid-barrier"],
+    ["/baza-wiedzy/jak-przygotowac-sie-do-wizyty", "/zabiegi/skin-readiness"],
+    ["/pierwsza-wizyta-diagnostyka-skory", "/zabiegi/skin-readiness"]
+  ]) {
+    app.get(source, (req, res) => {
+      const queryIndex = req.originalUrl.indexOf("?");
+      res.redirect(308, destination + (queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : ""));
+    });
+  }
+
   // Serve static assets directly from public in both dev and production
   const publicDirStatic = path.join(process.cwd(), "public");
   if (fs.existsSync(publicDirStatic)) {
@@ -2143,6 +2155,24 @@ Nigdy nie zmyślaj innych identyfikatorów ani nie dopisuj linków zewnętrznych
       const page = path.join(distPath, "autorskie-zabiegi" + (slug ? "/" + slug : "") + ".html");
       if (!fs.existsSync(page)) return next();
       res.sendFile(page);
+    });
+    // Serve canonical generated article documents (including the existing
+    // series guide) and the approved first-visit destination in Express too.
+    app.get([
+      "/artykuly/art-slow-skin-philosophy",
+      "/artykuly/art-neurobiology-skin",
+      "/artykuly/art-hydrolipid-barrier",
+      "/artykuly/art-dryness-deep-hydration",
+      "/artykuly/art-wrinkles-slow-aging",
+      "/artykuly/art-acne-microbiome",
+      "/artykuly/art-couperose-rosacea",
+      "/artykuly/art-hyperpigmentation-melasma",
+      "/artykuly/art-seria-zabiegow-przed-decyzja",
+      "/zabiegi/skin-readiness"
+    ], (req, res, next) => {
+      const page = path.join(distPath, req.path.replace(/^\/+|\/+$/g, "").toLowerCase() + ".html");
+      if (!fs.existsSync(page)) return next();
+      res.type("text/html").sendFile(page);
     });
     app.get("/skin-infuzion", (_req, res) => {
       const skinPage = path.join(distPath, "skin-infuzion.html");

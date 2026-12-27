@@ -4,6 +4,11 @@
   "installCommand": "npm install",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/baza-wiedzy/jak-odbudowac-bariere-hydrolipidowa", "destination": "/artykuly/art-hydrolipid-barrier", "permanent": true },
+    { "source": "/baza-wiedzy/jak-przygotowac-sie-do-wizyty", "destination": "/zabiegi/skin-readiness", "permanent": true },
+    { "source": "/pierwsza-wizyta-diagnostyka-skory", "destination": "/zabiegi/skin-readiness", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/zabiegi/acne-balance-therapy", "destination": "/zabiegi/acne-balance-therapy.html" },
     { "source": "/zabiegi/adult-acne-therapy", "destination": "/zabiegi/adult-acne-therapy.html" },
