@@ -1,4 +1,5 @@
 import { seriesGuide } from "../seriesGuide";
+import { acneGuide } from "../acneGuide";
 import { skinReadinessVariantMeta } from "../components/SkinReadinessVariants";
 import {base, therapies, therapyMeta} from "../autorskieMeta";
 /**
@@ -440,6 +441,7 @@ export function getRouteMetadata(
       pageTitle = `${a.title} | Magazyn Wiedzy o Skórze Slow Skin Concept`;
       pageDesc = `${a.lead || a.title}. Artykuł autorstwa ${a.author}.`;
       if (a.id === seriesGuide.id) { pageTitle = seriesGuide.title; pageDesc = seriesGuide.description; }
+      if (a.id === acneGuide.id) { pageTitle = acneGuide.title; pageDesc = acneGuide.description; }
       ogImageAlt = a.title;
       if (a.image) {
         ogImage = a.image.startsWith("http") ? a.image : `${SITE_ORIGIN}${a.image}`;

@@ -1,4 +1,5 @@
 import { seriesGuide } from "./seriesGuide";
+import { acneGuide } from "./acneGuide";
 import { SkinReadinessVariants, skinReadinessVariantAnchor, skinReadinessChangeAnchor } from "./components/SkinReadinessVariants";
 import { therapies } from "./autorskieMeta";
 import "./autorskie.css";
@@ -8565,7 +8566,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
 
                       <div className="border-b border-luxury-sand pb-4 flex flex-wrap justify-between items-center text-xs font-mono tracking-widest text-luxury-dark/90 uppercase gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span>Autorka: {selectedArticle.author}</span>
+                          {selectedArticle.id === acneGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2026-12-29">29.12.2026</time></> : <span>Autorka: {selectedArticle.author}</span>}
                           <span className="text-[#DDD]">•</span>
                           <span className="text-luxury-gold flex items-center gap-1">
                             <Clock className="w-3 h-3 stroke-[1.5]" /> {selectedArticle.readingTime}
@@ -8685,7 +8686,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         }}
                         className="space-y-4 text-sm text-luxury-dark/95 font-light leading-relaxed"
                       >
-                        {selectedArticle.id === seriesGuide.id ? <div className="space-y-4" dangerouslySetInnerHTML={{ __html: seriesGuide.body }} /> : selectedArticle.content.map((paragraph, index) => (
+                        {selectedArticle.id === acneGuide.id ? <div className="space-y-4 min-w-0 break-words" dangerouslySetInnerHTML={{ __html: acneGuide.body }} /> : selectedArticle.id === seriesGuide.id ? <div className="space-y-4" dangerouslySetInnerHTML={{ __html: seriesGuide.body }} /> : selectedArticle.content.map((paragraph, index) => (
                           <p key={index} dangerouslySetInnerHTML={{ __html: paragraph }} />
                         ))}
                       </div>
@@ -8911,9 +8912,9 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         </div>
                       )}
 
-                      <blockquote className="bg-luxury-cream/50 p-6 italic font-serif text-base text-luxury-dark border border-luxury-sand text-center my-8">
+                      {selectedArticle.id !== acneGuide.id && <blockquote className="bg-luxury-cream/50 p-6 italic font-serif text-base text-luxury-dark border border-luxury-sand text-center my-8">
                         &ldquo;{selectedArticle.quote}&rdquo;
-                      </blockquote>
+                      </blockquote>}
 
                       {/* Active Social Share Panel */}
                       <div className="bg-luxury-cream/30 border border-luxury-sand/50 p-5 space-y-3.5 my-8">
@@ -9006,12 +9007,12 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                       
                       <div className="pt-6 border-t border-luxury-sand flex items-center justify-between">
                         <span className="text-[10px] font-mono text-luxury-dark/90 uppercase">Slow Skin Concept</span>
-                        <button
+                        {selectedArticle.id !== acneGuide.id && <button
                           onClick={() => { setActiveTab("diagnose"); setDiagnosticStep(0); }}
                           className="text-xs font-mono tracking-wider text-luxury-gold hover:text-luxury-dark transition-colors flex items-center gap-1.5"
                         >
                           Dopasuj zabieg analizą AI <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
+                        </button>}
                       </div>
                     </div>
                   ) : (
