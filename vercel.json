@@ -55,6 +55,7 @@
     { "source": "/zabiegi/skin-readiness", "destination": "/zabiegi/skin-readiness.html" },
     { "source": "/artykuly/art-seria-zabiegow-przed-decyzja", "destination": "/artykuly/art-seria-zabiegow-przed-decyzja.html" },
     { "source": "/artykuly/art-slady-po-tradziku", "destination": "/artykuly/art-slady-po-tradziku.html" },
+    { "source": "/artykuly/art-retinol-kwasy-przed-zabiegiem", "destination": "/artykuly/art-retinol-kwasy-przed-zabiegiem.html" },
     {
       "source": "/polityka-prywatnosci",
       "destination": "/index.html"

@@ -1,5 +1,6 @@
 import { seriesGuide } from "../src/seriesGuide";
 import { acneGuide } from "../src/acneGuide";
+import { retinolGuide } from "../src/retinolGuide";
 import { SkinReadinessVariants, skinReadinessVariantMeta } from "../src/components/SkinReadinessVariants";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -126,9 +127,9 @@ function main() {
 
   for (const article of ARTICLES) {
     const canonicalUrl = `${SITE_ORIGIN}/artykuly/${article.id}`;
-    const pageTitle = article.id === acneGuide.id ? acneGuide.title : article.id === seriesGuide.id ? seriesGuide.title : `${article.title} | Magazyn Wiedzy Bionomicznej Slow Skin Concept`;
+    const pageTitle = article.id === retinolGuide.id ? retinolGuide.title : article.id === acneGuide.id ? acneGuide.title : article.id === seriesGuide.id ? seriesGuide.title : `${article.title} | Magazyn Wiedzy Bionomicznej Slow Skin Concept`;
     const rawDesc = `${article.lead || article.title} — ${article.author}, Instytut Zdrowej Skóry Slow Skin Concept.`;
-    const pageDesc = article.id === acneGuide.id ? acneGuide.description : article.id === seriesGuide.id ? seriesGuide.description : rawDesc.length > 260 ? `${rawDesc.slice(0, 257).trim()}...` : rawDesc;
+    const pageDesc = article.id === retinolGuide.id ? retinolGuide.description : article.id === acneGuide.id ? acneGuide.description : article.id === seriesGuide.id ? seriesGuide.description : rawDesc.length > 260 ? `${rawDesc.slice(0, 257).trim()}...` : rawDesc;
 
     let imageRel = article.image || "/og-termolifting-rf-1200x630.jpg";
     if (imageRel.endsWith(".webp")) {
