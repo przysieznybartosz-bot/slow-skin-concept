@@ -153,6 +153,7 @@ function main() {
 
     html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlText(pageTitle)}</title>`);
     html = replaceMetaName(html, "description", pageDesc);
+    if (article.id === retinolGuide.id) html = replaceMetaName(html, "author", article.author);
     html = html.replace(
       /(<link\s+rel="canonical"\s+id="canonical-url"\s+href=")[^"]*("\s*\/?>)/i,
       `$1${escapeHtmlAttr(canonicalUrl)}$2`

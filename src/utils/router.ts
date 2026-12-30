@@ -545,6 +545,14 @@ export function updateSeoTags(
   // Set document title
   document.title = pageTitle;
 
+  // Keep the new editorial article distinct from the site-wide author metadata.
+  const authorMeta = document.querySelector('meta[name="author"]');
+  if (state.articleSlug === retinolGuide.id) {
+    authorMeta?.setAttribute("content", "Redakcja Slow Skin Concept");
+  } else if (authorMeta?.getAttribute("content") === "Redakcja Slow Skin Concept") {
+    authorMeta.setAttribute("content", "Katarzyna Brzezińska — Instytut Zdrowej Skóry Slow Skin Concept");
+  }
+
   // Set meta description
   let metaDesc = document.querySelector('meta[name="description"]');
   if (!metaDesc) {
