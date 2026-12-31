@@ -14,7 +14,7 @@ const filters = [
 ] as const;
 
 function Art({item}:{item:Item}) {
-  return item.image ? <img src={item.image} alt={item.title} width="600" height="600" className="az-image" /> :
+  return item.image ? <figure className="az-media-disclosure"><img src={item.image} alt={item.title} width="600" height="600" className="az-image" /><figcaption className="media-disclosure-badge">Materiał ilustracyjny</figcaption></figure> :
     <div className="az-typography" aria-hidden="true"><small>Slow Skin Concept</small><em>Demodex<br/>Balance</em><span>Wyciszenie • Regeneracja</span></div>
 }
 

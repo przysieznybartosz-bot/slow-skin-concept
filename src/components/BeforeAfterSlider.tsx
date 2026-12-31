@@ -10,6 +10,7 @@ interface BeforeAfterSliderProps {
   altBefore?: string;
   altAfter?: string;
   duration?: string;
+  illustrative?: boolean;
   className?: string;
   onImageChange?: (slotId: string, newUrl: string) => void;
 }
@@ -22,6 +23,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   altBefore = "Stan przed terapią (problem skóry)",
   altAfter = "Stan po terapii (efekty)",
   duration,
+  illustrative = false,
   className = "",
   onImageChange,
 }) => {
@@ -180,6 +182,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
   };
 
   const canEdit = isGoogleAIStudio();
+  const uncertainPair = illustrative || currentBefore !== imageBefore || currentAfter !== imageAfter;
 
   return (
     <div className={`flex flex-col space-y-3 ${className}`}>
@@ -211,6 +214,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         </>
       )}
 
+      {uncertainPair ? <p className="ai-editorial-note" role="note">Materiał poglądowy. Pochodzenie pary zdjęć niepotwierdzone; porównanie nie stanowi udokumentowanego efektu terapii.</p> : <p className="ai-editorial-note">Rezultaty pielęgnacji są indywidualne.</p>}
       {/* Main Container */}
       <div
         ref={containerRef}
@@ -235,14 +239,14 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
 
         {/* Header indicator */}
         <div className="absolute top-4 left-4 z-20 pointer-events-none bg-[#12110f]/90 border border-luxury-gold/40 text-luxury-cream text-[9px] font-mono tracking-[0.18em] uppercase px-3 py-1.5 backdrop-blur-md shadow-md">
-          {sliderPosition > 80
+          {uncertainPair ? "PORÓWNANIE POGLĄDOWE" : sliderPosition > 80
             ? "100% PRZED TERAPIĄ"
             : sliderPosition < 20
             ? "100% PO TERAPII (EFEKT)"
             : "PORÓWNANIE PRZED / PO"}
         </div>
 
-        {duration && (
+        {duration && !uncertainPair && (
           <div className="absolute top-4 right-4 z-20 pointer-events-none bg-luxury-gold text-white text-[9px] font-mono tracking-[0.18em] uppercase px-3 py-1.5 font-semibold shadow-md">
             {duration}
           </div>
@@ -265,7 +269,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         {currentBefore ? (
           <img
             src={currentBefore}
-            alt={altBefore}
+            alt={uncertainPair ? "Obraz 1 — porównanie poglądowe" : altBefore}
             loading="lazy"
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-center z-0"
@@ -273,7 +277,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           />
         ) : null}
         <span className="absolute bottom-4 left-4 z-10 text-[10px] font-mono tracking-widest text-white/90 bg-black/60 px-2.5 py-1 border border-white/20 uppercase pointer-events-none backdrop-blur-xs">
-          PRZED
+          {uncertainPair ? "Obraz 1" : "PRZED"}
         </span>
 
         {/* 
@@ -283,7 +287,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         {currentAfter ? (
           <img
             src={currentAfter}
-            alt={altAfter}
+            alt={uncertainPair ? "Obraz 2 — porównanie poglądowe" : altAfter}
             loading="lazy"
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover object-center z-10"
@@ -297,7 +301,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           className="absolute bottom-4 right-4 z-10 text-[10px] font-mono tracking-widest text-white/90 bg-black/60 px-2.5 py-1 border border-white/20 uppercase pointer-events-none backdrop-blur-xs transition-opacity duration-200"
           style={{ opacity: sliderPosition > 10 ? 1 : 0 }}
         >
-          PO (EFEKTY)
+          {uncertainPair ? "Obraz 2" : "PO (EFEKTY)"}
         </span>
 
         {/* Vertical divider line and handle */}
@@ -312,7 +316,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
           <div
             role="slider"
             tabIndex={0}
-            aria-label="Suwak porównania efektów przed i po terapii"
+            aria-label={uncertainPair ? "Suwak porównania poglądowego" : "Suwak porównania przed i po terapii"}
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(sliderPosition)}
@@ -334,7 +338,7 @@ export const BeforeAfterSlider: React.FC<BeforeAfterSliderProps> = ({
         {/* Floating guidance tooltip */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 bg-black/80 text-white/90 text-[9px] font-mono tracking-widest px-3 py-1 border border-luxury-gold/40 rounded-full pointer-events-none uppercase opacity-80 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 shadow-lg backdrop-blur-xs">
           <MoveHorizontal className="w-3 h-3 text-luxury-gold inline" />
-          PRZESUŃ SUWAK PRZED / PO
+          {uncertainPair ? "PRZESUŃ SUWAK" : "PRZESUŃ SUWAK PRZED / PO"}
         </div>
       </div>
 

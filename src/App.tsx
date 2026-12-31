@@ -98,6 +98,7 @@ import { EditableImage } from "./components/EditableImage";
 import { isEditorMode, toggleEditorMode, setEditorMode, isGoogleAIStudio } from "./utils/editorMode";
 import { optimizeImageForStorage, saveTreatmentCustomImage } from "./utils/imageOptimizer";
 import { BeforeAfterSlider } from "./components/BeforeAfterSlider";
+import { AI_EDITORIAL_ARTICLE_IDS, AI_EDITORIAL_NOTE, EDITORIAL_IMAGE_NOTE } from "./contentProvenance";
 import { DiscreetSection, DiscreetDiv, DiscreetCard } from "./components/DiscreetSection";
 import type { LegalDocType } from "./components/LegalPage";
 import { BrandLogo } from "./components/BrandLogo";
@@ -5975,6 +5976,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                   <div className="max-w-3xl space-y-3">
                     <p className="font-mono text-xs font-semibold uppercase tracking-widest text-luxury-dark">Nie wiesz, od której konsultacji zacząć?</p>
                     <h2 id="pierwsza-konsultacja-tytul" className="font-serif text-3xl leading-tight text-luxury-dark md:text-4xl">Co przygotować przed pierwszą konsultacją kosmetologiczną?</h2>
+                    <p className="ai-editorial-note">{AI_EDITORIAL_NOTE}</p>
                     <p className="text-sm leading-relaxed text-luxury-dark md:text-base">Wystarczą trzy krótkie notatki: co chcesz omówić, czego używasz na co dzień i jak Twoja skóra reagowała na ostatnie zmiany w pielęgnacji. Nie musisz samodzielnie wybierać zabiegu ani kupować produktów przed rozmową.</p>
                   </div>
                   <ol role="list" className="my-6 grid list-none gap-3 p-0 md:grid-cols-3">
@@ -6543,7 +6545,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                       </h2>
                       <div className="w-16 h-[1px] bg-luxury-gold/50 mx-auto mt-2" />
                       <p className="text-xs md:text-sm text-luxury-dark/95 max-w-xl mx-auto leading-relaxed">
-                        Każda skóra ma swoją historię. Poznaj przykłady pracy gabinetowej, w której indywidualnie dobrana terapia i pielęgnacja domowa wspierają poprawę kondycji skóry, jej komfortu i wyglądu.
+                        Każda skóra ma swoją historię. Poznaj przykłady indywidualnej pielęgnacji. Efekty każdej terapii mogą się różnić; oznaczenie przy porównaniu wyjaśnia charakter materiału.
                       </p>
                     </div>
 
@@ -6661,6 +6663,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                               altBefore={`Stan przed terapią - ${caseData.name}`}
                               altAfter={`Stan po terapii - ${caseData.name}`}
                               duration={caseData.duration}
+                              illustrative={activeResultIdx !== 0}
                               onImageChange={(slot, url) => {
                                 setCustomTreatmentImages(prev => ({ ...prev, [slot]: url }));
                               }}
@@ -8464,7 +8467,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                             className="block group no-underline text-inherit cursor-pointer"
                           >
                             {article.image && (
-                              <div className="aspect-[16/9] w-full overflow-hidden mb-4 border border-luxury-sand/50 bg-luxury-cream/40">
+                              <div className="relative aspect-[16/9] w-full overflow-hidden mb-4 border border-luxury-sand/50 bg-luxury-cream/40">
                                 <img 
                                   src={article.image} 
                                   alt={article.title} 
@@ -8473,6 +8476,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
                                   referrerPolicy="no-referrer"
                                 />
+                                <span className="media-disclosure-badge">{EDITORIAL_IMAGE_NOTE}</span>
                               </div>
                             )}
                             <div className="flex justify-between items-center font-mono text-[9px] tracking-wider text-luxury-gold mb-3">
@@ -8532,6 +8536,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         className="w-full h-full object-cover"
                         referrerPolicy="no-referrer"
                       />
+                      <span className="media-disclosure-badge">{EDITORIAL_IMAGE_NOTE}</span>
                       <div className="absolute inset-0 bg-black/10 flex items-center justify-center p-6 text-center">
                         <div className="bg-luxury-cream/90 backdrop-blur-sm p-4 border border-luxury-sand">
                           <p className="font-mono text-[8px] tracking-[0.25em] text-luxury-gold uppercase">Formuła Czystości</p>
@@ -8568,7 +8573,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
 
                       <div className="border-b border-luxury-sand pb-4 flex flex-wrap justify-between items-center text-xs font-mono tracking-widest text-luxury-dark/90 uppercase gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          {selectedArticle.id === retinolGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2026-12-30">30.12.2026</time><span>Opracowanie redakcyjne z użyciem AI; źródła sprawdzono 30.12.2026</span></> : selectedArticle.id === acneGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2026-12-29">29.12.2026</time></> : <span>Autorka: {selectedArticle.author}</span>}
+                          {selectedArticle.id === retinolGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2026-12-30">30.12.2026</time><span>Opracowanie redakcyjne z użyciem AI; źródła sprawdzono 30.12.2026</span></> : selectedArticle.id === acneGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2026-12-29">29.12.2026</time><span className="ai-editorial-note">{AI_EDITORIAL_NOTE}</span></> : AI_EDITORIAL_ARTICLE_IDS.has(selectedArticle.id) ? <><span>{selectedArticle.author}</span><span className="ai-editorial-note">{AI_EDITORIAL_NOTE}</span></> : <span>Autorka: {selectedArticle.author}</span>}
                           <span className="text-[#DDD]">•</span>
                           <span className="text-luxury-gold flex items-center gap-1">
                             <Clock className="w-3 h-3 stroke-[1.5]" /> {selectedArticle.readingTime}
@@ -8626,7 +8631,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                       {/* Editorial Illustration / Photography */}
                       {selectedArticle.image && (
                         <div className="my-6 border border-luxury-sand/60 overflow-hidden bg-luxury-cream/30">
-                          <div className="aspect-[16/9] md:aspect-[21/10] w-full overflow-hidden">
+                          <div className="relative aspect-[16/9] md:aspect-[21/10] w-full overflow-hidden">
                             <img 
                               src={selectedArticle.image} 
                               alt={selectedArticle.title} 
@@ -8635,6 +8640,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                               className="w-full h-full object-cover"
                               referrerPolicy="no-referrer"
                             />
+                            <span className="media-disclosure-badge">{EDITORIAL_IMAGE_NOTE}</span>
                           </div>
                           {selectedArticle.imageCaption && (
                             <p className="p-3 text-[11px] font-mono text-luxury-dark/80 bg-luxury-cream/70 border-t border-luxury-sand/40 italic text-center">
@@ -8699,7 +8705,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                           {/* Top Visual Graphic/Photo with Microscopic/Clinical Caption */}
                           {selectedArticle.inArticleGraphic.image && (
                             <div className="border-b border-luxury-sand/60 bg-luxury-cream/20">
-                              <div className="aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden">
+                              <div className="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden">
                                 <img
                                   src={selectedArticle.inArticleGraphic.image}
                                   alt={selectedArticle.inArticleGraphic.chartTitle}
@@ -8708,6 +8714,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                                   className="w-full h-full object-cover"
                                   referrerPolicy="no-referrer"
                                 />
+                                <span className="media-disclosure-badge">{EDITORIAL_IMAGE_NOTE}</span>
                               </div>
                               {selectedArticle.inArticleGraphic.imageCaption && (
                                 <p className="p-3 text-[11px] font-mono text-luxury-dark/80 bg-luxury-cream/50 border-t border-luxury-sand/40 italic text-center">
@@ -9124,6 +9131,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                       <section id="online-czy-gabinet" aria-labelledby="online-czy-gabinet-tytul" className="order-last col-span-full scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-5 sm:p-8">
                         <p className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-luxury-dark">Wybierz formę spotkania</p>
                         <h2 id="online-czy-gabinet-tytul" className="font-serif text-3xl leading-tight text-luxury-dark">Konsultacja kosmetologiczna online czy w gabinecie?</h2>
+                    <p className="ai-editorial-note">{AI_EDITORIAL_NOTE}</p>
                         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-luxury-dark">Wybierz rozmowę wideo, jeśli chcesz omówić używane kosmetyki i uporządkować codzienną pielęgnację bez dojazdu. Jeżeli zależy Ci na bezpośredniej ocenie skóry podczas spotkania, przyjdź do gabinetu w Jelczu-Laskowicach.</p>
                         <div className="mt-6 grid gap-3 md:grid-cols-2">
                           <article className="rounded-sm border border-luxury-sand bg-luxury-sand/20 p-5 text-luxury-dark"><h3 className="mb-2 font-serif text-xl">Online: rozmowa o pielęgnacji</h3><p className="text-sm leading-relaxed">To dobry początek, jeśli masz pytania o swoją rutynę, ale mieszkasz daleko od gabinetu. Podczas rozmowy omówisz kosmetyki, nawyki i plan dalszej pielęgnacji.</p></article>
@@ -9135,6 +9143,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                     {selectedTreatment.id === "videokonsultacja" && (
                       <section id="zdjecia-do-videokonsultacji" aria-labelledby="zdjecia-do-videokonsultacji-tytul" className="order-last col-span-full scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-5 sm:p-8">
                         <h2 id="zdjecia-do-videokonsultacji-tytul" className="font-serif text-3xl leading-tight text-luxury-dark">Jak zrobić zdjęcia skóry do konsultacji kosmetologicznej online?</h2>
+                    <p className="ai-editorial-note">{AI_EDITORIAL_NOTE}</p>
                         <div className="mt-3 max-w-3xl space-y-4 text-sm leading-relaxed text-luxury-dark">
                           <p>Przygotuj czytelne zdjęcia twarzy bez makijażu i filtrów: od przodu, z lewego oraz z prawego profilu. Jeśli chcesz pokazać konkretny obszar, dodaj ostre zbliżenie, na którym widać również kawałek otaczającej go skóry. Wykonaj fotografie w równomiernym świetle, najlepiej w pobliżu okna. Nie potrzebujesz specjalistycznego aparatu.</p>
                           <div>

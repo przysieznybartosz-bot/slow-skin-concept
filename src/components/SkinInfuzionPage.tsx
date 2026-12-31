@@ -61,7 +61,7 @@ export const SkinInfuzionPage: React.FC<SkinInfuzionPageProps> = ({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="border border-luxury-sand bg-luxury-sand/20 p-2 sm:p-3">
+            <div className="relative border border-luxury-sand bg-luxury-sand/20 p-2 sm:p-3">
               <img
                 src={SKIN_INFUZION_SEO.image}
                 alt={SKIN_INFUZION_SEO.imageAlt}
@@ -71,6 +71,7 @@ export const SkinInfuzionPage: React.FC<SkinInfuzionPageProps> = ({
                 fetchPriority="high"
                 className="w-full h-auto block aspect-square object-contain bg-[#efe7d8]/40"
               />
+              <span className="media-disclosure-badge">Materiał ilustracyjny</span>
             </div>
           </div>
         </header>

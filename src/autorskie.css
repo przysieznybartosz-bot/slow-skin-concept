@@ -68,3 +68,7 @@
 .az-play:is(:hover,:focus-visible) .az-circle{color:var(--ink);background:#ebd5a9}
 .az-film-caption{font-size:14px;color:#425650}
 @media(max-width:500px){.az-media .az-film{min-height:200px}}
+
+.az-media-disclosure{position:relative;margin:0;min-width:0}
+.az-media-disclosure .az-image{display:block}
+@media(max-width:760px){.az-hero .az-media-disclosure{max-width:480px;margin:auto;width:100%}}

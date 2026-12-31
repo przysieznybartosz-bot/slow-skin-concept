@@ -1,10 +1,12 @@
 import React from "react";
+import { AI_EDITORIAL_NOTE } from "../contentProvenance";
 export const skinReadinessVariantAnchor = "standard-czy-premium-pierwsza-wizyta";
 export const skinReadinessVariantMeta = "Pierwsza wizyta SKIN READINESS: poznaj zakres konsultacji, warianty i plan pielęgnacji. Dowiedz się, co zgłosić, jeśli stan skóry zmienił się przed wizytą.";
 export const skinReadinessChangeAnchor = "skora-zmienila-sie-przed-wizyta";
 export function SkinReadinessVariants() {
   return <><section id={skinReadinessChangeAnchor} aria-labelledby={skinReadinessChangeAnchor+"-title"} className="scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-5 sm:p-8">
     <h2 id={skinReadinessChangeAnchor+"-title"} className="font-serif text-3xl leading-tight text-luxury-dark">Co zrobić, jeśli stan skóry zmienił się przed umówioną wizytą?</h2>
+    <p className="ai-editorial-note">{AI_EDITORIAL_NOTE}</p>
     <div className="mt-3 max-w-3xl space-y-4 text-sm leading-relaxed text-luxury-dark">
       <p>Jeżeli po zarezerwowaniu wizyty pojawiło się nowe pieczenie, nasilone zaczerwienienie lub wysypka, skontaktuj się z gabinetem jeszcze przed zaplanowanym terminem. Nie zakładaj, że trzeba od razu zrezygnować z rozmowy o pielęgnacji, ale też nie traktuj wcześniejszej rezerwacji jako zgody na wykonanie konkretnego zabiegu.</p>
       <h3 className="font-serif text-xl text-luxury-dark">Co warto zgłosić?</h3>
@@ -22,11 +24,13 @@ export function SkinReadinessVariants() {
   </section>
   <section id={skinReadinessVariantAnchor} aria-labelledby={skinReadinessVariantAnchor+"-title"} className="scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-5 sm:p-8">
     <h2 id={skinReadinessVariantAnchor+"-title"} className="font-serif text-3xl leading-tight text-luxury-dark">Standard czy Premium na pierwszą wizytę?</h2>
+    <p className="ai-editorial-note">{AI_EDITORIAL_NOTE}</p>
     <p className="mt-3 max-w-3xl text-sm leading-relaxed text-luxury-dark">W obu wariantach wizyta zaczyna się od rozmowy i oceny skóry. Premium dodaje ocenę aparaturową i rozszerzony Beauty Plan. Jeżeli nie wiesz, czy potrzebujesz dodatkowej oceny, zacznij od tego, co chcesz ustalić podczas spotkania, a nie od nazwy wariantu.</p>
     <p className="mt-3 max-w-3xl text-sm leading-relaxed text-luxury-dark"><strong>Przykład:</strong> jeśli chcesz omówić dotychczasową pielęgnację i poznać kierunek dalszych kroków, przeczytaj najpierw opis Standardu. Jeśli zależy Ci konkretnie na ocenie aparaturowej i rozszerzonym planie, porównaj go z Premium. Żaden wariant nie przesądza przed wizytą o wykonaniu konkretnego zabiegu. <a className="font-semibold underline underline-offset-4" href="/zabiegi/skin-readiness">Zobacz zakres pierwszej wizyty Skin Readiness</a>.</p>
   </section>
   <section id="plan-po-pierwszej-wizycie" aria-labelledby="plan-po-pierwszej-wizycie-title" className="scroll-mt-32 rounded-sm border border-luxury-sand bg-white p-5 sm:p-8">
     <h2 id="plan-po-pierwszej-wizycie-title" className="font-serif text-3xl leading-tight text-luxury-dark">Z jakim planem wyjść z pierwszej wizyty u kosmetologa?</h2>
+    <p className="ai-editorial-note">{AI_EDITORIAL_NOTE}</p>
     <p className="mt-3 text-sm leading-relaxed"><strong>Po pierwszej wizycie warto mieć odpowiedź na trzy pytania: co robię od teraz, z czym jeszcze czekam i kiedy sprawdzamy, czy plan nadal mi odpowiada?</strong> Nie musisz podejmować wszystkich decyzji ani kupować całej pielęgnacji od razu.</p>
     <ul className="my-5 grid gap-3 md:grid-cols-3">
       <li className="rounded-sm border border-luxury-sand p-4 text-sm leading-relaxed"><strong>Na teraz.</strong> Zapytaj, które z używanych kosmetyków możesz zostawić i jaki ma być pierwszy krok. Jeśli proponowana jest zmiana, zapisz, czy dotyczy poranka, wieczoru, czy obu pór.</li>

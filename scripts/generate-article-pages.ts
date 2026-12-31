@@ -177,7 +177,7 @@ function main() {
 
     if(article.id===seriesGuide.id){
       html=html.replace(/(<body\b[^>]*>[\s\S]*?)<noscript>[\s\S]*?<\/noscript>/i,"$1")
-        .replace('<div id="root"></div>',()=>'<div id="root"><main class="mx-auto max-w-4xl px-4 py-8"><article class="space-y-5"><h1 class="font-serif text-4xl">'+escapeHtmlText(seriesGuide.heading)+'</h1>'+seriesGuide.body+'</article></main></div>');
+        .replace('<div id="root"></div>',()=>'<div id="root"><main class="mx-auto max-w-4xl px-4 py-8"><article class="space-y-5"><h1 class="font-serif text-4xl">'+escapeHtmlText(seriesGuide.heading)+'</h1><p class="ai-editorial-note">Materiał opracowany przy wsparciu AI.</p>'+seriesGuide.body+'</article></main></div>');
     }
     const outPath = path.join(outDir, `${article.id}.html`);
     fs.writeFileSync(outPath, html, "utf-8");

@@ -524,3 +524,7 @@ html.wcag-invert .wcag-no-invert {
 
 
 
+
+/* Content transparency: readable on light and dark imagery, never blocks controls. */
+.media-disclosure-badge{position:absolute;right:6px;bottom:6px;max-width:calc(100% - 12px);padding:3px 6px;border-radius:2px;background:#fffdf8;color:#384035;font:normal 500 11px/1.35 system-ui,sans-serif;letter-spacing:normal;text-align:right;white-space:normal;z-index:12;pointer-events:none;box-shadow:0 1px 3px #0002}
+.ai-editorial-note{font:normal 500 12px/1.5 system-ui,sans-serif;color:#4d554b;letter-spacing:normal;text-transform:none}
