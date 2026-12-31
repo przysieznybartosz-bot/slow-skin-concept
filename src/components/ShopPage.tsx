@@ -344,6 +344,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({ onLinkClick, onOpenBooking }
                 ) : (
                   <div className="w-full h-full bg-luxury-sand/20" />
                 )}
+                {product.image === "/src/assets/images/skin_infuzion_duet.webp" && <span className="media-disclosure-badge">Materiał ilustracyjny</span>}
                 <span className="absolute bottom-2 left-2 bg-luxury-dark/90 text-luxury-gold font-mono text-[8.5px] px-2 py-0.5 uppercase tracking-wider font-semibold border border-luxury-gold/30">
                   {product.step}
                 </span>

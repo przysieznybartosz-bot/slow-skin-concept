@@ -71,7 +71,7 @@ export const ReferralPopupModal: React.FC<ReferralPopupModalProps> = ({
 
             {/* Left Editorial Photo */}
             <div className="relative bg-[#3E4836] min-h-[210px] sm:min-h-[260px] md:min-h-[540px] overflow-hidden">
-              {!imgError ? (
+              {!imgError ? (<>
                 <img
                   src="/assets/aistudio/referral_friends_tea.webp"
                   alt="Dwie uśmiechnięte kobiety pijące herbatę — Program Poleceń Slow Skin Concept"
@@ -79,7 +79,8 @@ export const ReferralPopupModal: React.FC<ReferralPopupModalProps> = ({
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-center block"
                 />
-              ) : (
+                <span className="media-disclosure-badge">Materiał ilustracyjny</span>
+              </>) : (
                 <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-[#23382D] to-[#12261F]">
                   <span className="font-serif text-3xl text-[#FFFCF5]">Slow Skin Concept</span>
                   <span className="mt-2 text-sm text-[#D7E2DA]">Program Poleceń</span>

@@ -6236,7 +6236,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
 
                       {/* Zdjęcie duetu */}
                       <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2">
-                        <div className="border border-luxury-sand bg-luxury-sand/20 p-2 sm:p-3 max-w-lg mx-auto lg:max-w-none lg:ml-auto">
+                        <div className="relative border border-luxury-sand bg-luxury-sand/20 p-2 sm:p-3 max-w-lg mx-auto lg:max-w-none lg:ml-auto">
                           <img
                             src="/src/assets/images/skin_infuzion_duet.webp"
                             alt="Duet kosmetyków SKIN INFUZION™: pianka oczyszczająca RESET FOAM i krem o strukturze lamelarnej BALANCE CREAM"
@@ -6246,6 +6246,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                             decoding="async"
                             className="w-full h-auto block aspect-square object-contain bg-[#efe7d8]/40"
                           />
+                          <span className="media-disclosure-badge">{EDITORIAL_IMAGE_NOTE}</span>
                         </div>
                       </div>
 

@@ -687,7 +687,7 @@ export const SkinSearchPopupModal: React.FC<SkinSearchPopupModalProps> = ({
                         <div className="w-16 h-16 sm:w-20 sm:h-20 shrink-0 bg-luxury-cream border border-luxury-sand/50 overflow-hidden relative">
                           <img 
                             src={art.image} 
-                            alt={art.title} 
+                            alt={art.title+" — materiał ilustracyjny"} 
                             loading="lazy"
                             decoding="async"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
@@ -708,6 +708,7 @@ export const SkinSearchPopupModal: React.FC<SkinSearchPopupModalProps> = ({
                         <p className="text-xs sm:text-sm font-serif italic text-luxury-dark group-hover:text-luxury-gold transition-colors line-clamp-2 leading-snug mt-1 font-medium">
                           „{art.title}”
                         </p>
+                        {art.image && <span className="ai-editorial-note">Materiał ilustracyjny</span>}
 
                         <p className="text-[11px] text-luxury-dark/70 line-clamp-2 mt-1 leading-relaxed font-sans">
                           {art.lead}
