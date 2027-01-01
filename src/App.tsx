@@ -1,6 +1,7 @@
 import { seriesGuide } from "./seriesGuide";
 import { acneGuide } from "./acneGuide";
 import { retinolGuide } from "./retinolGuide";
+import { filamentsGuide } from "./filamentsGuide";
 import { SkinReadinessVariants, skinReadinessVariantAnchor, skinReadinessChangeAnchor } from "./components/SkinReadinessVariants";
 import { therapies } from "./autorskieMeta";
 import "./autorskie.css";
@@ -8574,7 +8575,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
 
                       <div className="border-b border-luxury-sand pb-4 flex flex-wrap justify-between items-center text-xs font-mono tracking-widest text-luxury-dark/90 uppercase gap-2">
                         <div className="flex flex-wrap items-center gap-2">
-                          {selectedArticle.id === retinolGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2026-12-30">30.12.2026</time><span>Opracowanie redakcyjne z użyciem AI; źródła sprawdzono 30.12.2026</span></> : selectedArticle.id === acneGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2026-12-29">29.12.2026</time><span className="ai-editorial-note">{AI_EDITORIAL_NOTE}</span></> : AI_EDITORIAL_ARTICLE_IDS.has(selectedArticle.id) ? <><span>{selectedArticle.author}</span><span className="ai-editorial-note">{AI_EDITORIAL_NOTE}</span></> : <span>Autorka: {selectedArticle.author}</span>}
+                          {selectedArticle.id === filamentsGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2027-01-01">01.01.2027</time><span className="ai-editorial-note">{filamentsGuide.notice}</span></> : selectedArticle.id === retinolGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2026-12-30">30.12.2026</time><span>Opracowanie redakcyjne z użyciem AI; źródła sprawdzono 30.12.2026</span></> : selectedArticle.id === acneGuide.id ? <><span>{selectedArticle.author}</span><span className="text-[#DDD]">•</span><time dateTime="2026-12-29">29.12.2026</time><span className="ai-editorial-note">{AI_EDITORIAL_NOTE}</span></> : AI_EDITORIAL_ARTICLE_IDS.has(selectedArticle.id) ? <><span>{selectedArticle.author}</span><span className="ai-editorial-note">{AI_EDITORIAL_NOTE}</span></> : <span>Autorka: {selectedArticle.author}</span>}
                           <span className="text-[#DDD]">•</span>
                           <span className="text-luxury-gold flex items-center gap-1">
                             <Clock className="w-3 h-3 stroke-[1.5]" /> {selectedArticle.readingTime}
@@ -8695,7 +8696,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         }}
                         className="space-y-4 text-sm text-luxury-dark/95 font-light leading-relaxed"
                       >
-                        {selectedArticle.id === retinolGuide.id ? <div className="space-y-4 min-w-0 break-words" dangerouslySetInnerHTML={{ __html: retinolGuide.body }} /> : selectedArticle.id === acneGuide.id ? <div className="space-y-4 min-w-0 break-words" dangerouslySetInnerHTML={{ __html: acneGuide.body }} /> : selectedArticle.id === seriesGuide.id ? <div className="space-y-4" dangerouslySetInnerHTML={{ __html: seriesGuide.body }} /> : selectedArticle.content.map((paragraph, index) => (
+                        {selectedArticle.id === filamentsGuide.id ? <div className="space-y-4 min-w-0 break-words" dangerouslySetInnerHTML={{ __html: filamentsGuide.body }} /> : selectedArticle.id === retinolGuide.id ? <div className="space-y-4 min-w-0 break-words" dangerouslySetInnerHTML={{ __html: retinolGuide.body }} /> : selectedArticle.id === acneGuide.id ? <div className="space-y-4 min-w-0 break-words" dangerouslySetInnerHTML={{ __html: acneGuide.body }} /> : selectedArticle.id === seriesGuide.id ? <div className="space-y-4" dangerouslySetInnerHTML={{ __html: seriesGuide.body }} /> : selectedArticle.content.map((paragraph, index) => (
                           <p key={index} dangerouslySetInnerHTML={{ __html: paragraph }} />
                         ))}
                       </div>
@@ -8922,7 +8923,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                         </div>
                       )}
 
-                      {selectedArticle.id !== acneGuide.id && selectedArticle.id !== retinolGuide.id && <blockquote className="bg-luxury-cream/50 p-6 italic font-serif text-base text-luxury-dark border border-luxury-sand text-center my-8">
+                      {selectedArticle.id !== acneGuide.id && selectedArticle.id !== retinolGuide.id && selectedArticle.id !== filamentsGuide.id && <blockquote className="bg-luxury-cream/50 p-6 italic font-serif text-base text-luxury-dark border border-luxury-sand text-center my-8">
                         &ldquo;{selectedArticle.quote}&rdquo;
                       </blockquote>}
 
@@ -9017,7 +9018,7 @@ SLOW SKIN CONCEPT - JELCZ-LASKOWICE, UL. SZKOLNA 5
                       
                       <div className="pt-6 border-t border-luxury-sand flex items-center justify-between">
                         <span className="text-[10px] font-mono text-luxury-dark/90 uppercase">Slow Skin Concept</span>
-                        {selectedArticle.id !== acneGuide.id && selectedArticle.id !== retinolGuide.id && <button
+                        {selectedArticle.id !== acneGuide.id && selectedArticle.id !== retinolGuide.id && selectedArticle.id !== filamentsGuide.id && <button
                           onClick={() => { setActiveTab("diagnose"); setDiagnosticStep(0); }}
                           className="text-xs font-mono tracking-wider text-luxury-gold hover:text-luxury-dark transition-colors flex items-center gap-1.5"
                         >

@@ -1,6 +1,7 @@
 import { seriesGuide } from "./seriesGuide";
 import { acneGuide } from "./acneGuide";
 import { retinolGuide } from "./retinolGuide";
+import { filamentsGuide } from "./filamentsGuide";
 import { Treatment, MagazineArticle, Review } from "./types";
 
 export const TREATMENTS: Treatment[] = [
@@ -2276,6 +2277,7 @@ export const ARTICLES: MagazineArticle[] = [
   { id:seriesGuide.id, title:seriesGuide.heading, category:"Wiedza o skórze", author:"Redakcja Slow Skin Concept", readingTime:"3 min", lead:seriesGuide.description, content:[], quote:"" },
   { id:acneGuide.id, title:acneGuide.heading, category:"PRZEBARWIENIA", author:"Redakcja Slow Skin Concept", readingTime:"5 min", lead:acneGuide.lead, content:[], quote:"" },
   { id:retinolGuide.id, title:retinolGuide.heading, category:"Przygotowanie do wizyty", author:"Redakcja Slow Skin Concept", readingTime:"4 min", lead:retinolGuide.lead, content:[], quote:"" },
+  { id:filamentsGuide.id, title:filamentsGuide.heading, category:"PIELĘGNACJA", author:"Redakcja Slow Skin Concept", readingTime:"5 min", lead:filamentsGuide.lead, content:[], quote:"" },
   {
     id: "art-slow-skin-philosophy",
     title: "Filozofia Slow Skin: Dlaczego skóra pragnie mądrej regeneracji zamiast agresywnej stymulacji",

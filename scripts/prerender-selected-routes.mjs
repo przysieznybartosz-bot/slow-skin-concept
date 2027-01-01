@@ -25,6 +25,7 @@ try {
   const {seriesGuide} = await server.ssrLoadModule('/src/seriesGuide.ts');
   const {acneGuide} = await server.ssrLoadModule('/src/acneGuide.ts');
   const {retinolGuide} = await server.ssrLoadModule('/src/retinolGuide.ts');
+  const {filamentsGuide} = await server.ssrLoadModule('/src/filamentsGuide.ts');
   const sitemap = await fs.readFile('public/sitemap.xml','utf8');
   const sitemapRoutes = [...sitemap.matchAll(/<loc>https:\/\/slow-skin-concept\.pl(\/zabiegi\/[^<]+)<\/loc>/g)].map(([,route])=>route);
   const {rewrites} = JSON.parse(await fs.readFile('vercel.json','utf8'));
@@ -43,7 +44,7 @@ try {
   const articleSitemapRoutes = [...sitemap.matchAll(/<loc>https:\/\/slow-skin-concept\.pl(\/artykuly\/[^<]+)<\/loc>/g)].map(([,route])=>route)
       .filter(route=>route !== '/artykuly/'+seriesGuide.id);
   const articlePaths = articleRoutes.map(([state]) => new URL(getRouteMetadata(state).canonicalUrl).pathname);
-  if (articlePaths.length !== 10 || new Set(articlePaths).size !== articlePaths.length ||
+  if (articlePaths.length !== 11 || new Set(articlePaths).size !== articlePaths.length ||
       articleSitemapRoutes.length !== articlePaths.length || new Set(articleSitemapRoutes).size !== articleSitemapRoutes.length ||
       articlePaths.some(route => !articleSitemapRoutes.includes(route) ||
         rewrites.filter(rule => rule.source === route && rule.destination === route+'.html').length !== 1)) {
@@ -72,7 +73,9 @@ try {
       // The exact source article must be present in raw HTML, with one H1 and
       // actionable, canonical links rather than legacy relative placeholders.
       if ((content.match(/<h1\b/g)||[]).length!==1 || !content.includes('id="article-reader-pane"') ||
-          (staticRoute.articleSlug===retinolGuide.id
+          (staticRoute.articleSlug===filamentsGuide.id
+            ? (!content.includes('href="https://slow-skin-concept.pl/zabiegi/skin-readiness"') || !content.includes('id="roznica"') || !content.includes('id="faq"') || !content.includes('<table') || !content.includes(filamentsGuide.notice))
+            : staticRoute.articleSlug===retinolGuide.id
             ? (!content.includes('href="https://slow-skin-concept.pl/zabiegi/skin-readiness"') ||
                !content.includes('href="#lista-przed-wizyta"') || !content.includes('id="lista-przed-wizyta"') ||
                !content.includes('id="pierwsza-wizyta"') || !content.includes('Leków przepisanych przez lekarza nie odstawiaj samodzielnie.'))

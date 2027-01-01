@@ -1,6 +1,7 @@
 import { seriesGuide } from "../src/seriesGuide";
 import { acneGuide } from "../src/acneGuide";
 import { retinolGuide } from "../src/retinolGuide";
+import { filamentsGuide, filamentsArticleSchema } from "../src/filamentsGuide";
 import { SkinReadinessVariants, skinReadinessVariantMeta } from "../src/components/SkinReadinessVariants";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -127,9 +128,9 @@ function main() {
 
   for (const article of ARTICLES) {
     const canonicalUrl = `${SITE_ORIGIN}/artykuly/${article.id}`;
-    const pageTitle = article.id === retinolGuide.id ? retinolGuide.title : article.id === acneGuide.id ? acneGuide.title : article.id === seriesGuide.id ? seriesGuide.title : `${article.title} | Magazyn Wiedzy Bionomicznej Slow Skin Concept`;
+    const pageTitle = article.id === filamentsGuide.id ? filamentsGuide.title : article.id === retinolGuide.id ? retinolGuide.title : article.id === acneGuide.id ? acneGuide.title : article.id === seriesGuide.id ? seriesGuide.title : `${article.title} | Magazyn Wiedzy Bionomicznej Slow Skin Concept`;
     const rawDesc = `${article.lead || article.title} — ${article.author}, Instytut Zdrowej Skóry Slow Skin Concept.`;
-    const pageDesc = article.id === retinolGuide.id ? retinolGuide.description : article.id === acneGuide.id ? acneGuide.description : article.id === seriesGuide.id ? seriesGuide.description : rawDesc.length > 260 ? `${rawDesc.slice(0, 257).trim()}...` : rawDesc;
+    const pageDesc = article.id === filamentsGuide.id ? filamentsGuide.description : article.id === retinolGuide.id ? retinolGuide.description : article.id === acneGuide.id ? acneGuide.description : article.id === seriesGuide.id ? seriesGuide.description : rawDesc.length > 260 ? `${rawDesc.slice(0, 257).trim()}...` : rawDesc;
 
     let imageRel = article.image || "/og-termolifting-rf-1200x630.jpg";
     if (imageRel.endsWith(".webp")) {
@@ -153,7 +154,8 @@ function main() {
 
     html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtmlText(pageTitle)}</title>`);
     html = replaceMetaName(html, "description", pageDesc);
-    if (article.id === retinolGuide.id) html = replaceMetaName(html, "author", article.author);
+    if (article.id === retinolGuide.id || article.id === filamentsGuide.id) html = replaceMetaName(html, "author", article.author);
+    if (article.id === filamentsGuide.id) html = html.replace("</head>",()=>`<script id="filaments-article-schema" type="application/ld+json">${JSON.stringify(filamentsArticleSchema)}</script></head>`);
     html = html.replace(
       /(<link\s+rel="canonical"\s+id="canonical-url"\s+href=")[^"]*("\s*\/?>)/i,
       `$1${escapeHtmlAttr(canonicalUrl)}$2`

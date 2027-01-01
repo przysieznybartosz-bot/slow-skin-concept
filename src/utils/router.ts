@@ -1,6 +1,7 @@
 import { seriesGuide } from "../seriesGuide";
 import { acneGuide } from "../acneGuide";
 import { retinolGuide } from "../retinolGuide";
+import { filamentsGuide, filamentsArticleSchema } from "../filamentsGuide";
 import { skinReadinessVariantMeta } from "../components/SkinReadinessVariants";
 import {base, therapies, therapyMeta} from "../autorskieMeta";
 /**
@@ -444,6 +445,7 @@ export function getRouteMetadata(
       if (a.id === seriesGuide.id) { pageTitle = seriesGuide.title; pageDesc = seriesGuide.description; }
       if (a.id === acneGuide.id) { pageTitle = acneGuide.title; pageDesc = acneGuide.description; }
       if (a.id === retinolGuide.id) { pageTitle = retinolGuide.title; pageDesc = retinolGuide.description; }
+      if (a.id === filamentsGuide.id) { pageTitle = filamentsGuide.title; pageDesc = filamentsGuide.description; }
       ogImageAlt = a.title;
       if (a.image) {
         ogImage = a.image.startsWith("http") ? a.image : `${SITE_ORIGIN}${a.image}`;
@@ -547,11 +549,18 @@ export function updateSeoTags(
 
   // Keep the new editorial article distinct from the site-wide author metadata.
   const authorMeta = document.querySelector('meta[name="author"]');
-  if (state.articleSlug === retinolGuide.id) {
+  if (state.articleSlug === retinolGuide.id || state.articleSlug === filamentsGuide.id) {
     authorMeta?.setAttribute("content", "Redakcja Slow Skin Concept");
   } else if (authorMeta?.getAttribute("content") === "Redakcja Slow Skin Concept") {
     authorMeta.setAttribute("content", "Katarzyna Brzezińska — Instytut Zdrowej Skóry Slow Skin Concept");
   }
+
+  // Article schema belongs to this editorial article only.
+  let articleSchema = document.getElementById("filaments-article-schema");
+  if (state.articleSlug === filamentsGuide.id) {
+    if (!articleSchema) { articleSchema = document.createElement("script"); articleSchema.id="filaments-article-schema"; articleSchema.setAttribute("type","application/ld+json"); document.head.appendChild(articleSchema); }
+    articleSchema.textContent = JSON.stringify(filamentsArticleSchema);
+  } else { articleSchema?.remove(); }
 
   // Set meta description
   let metaDesc = document.querySelector('meta[name="description"]');

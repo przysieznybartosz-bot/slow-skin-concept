@@ -11,3 +11,5 @@
 2. Potwierdzony obraz AI oznacz widocznie blisko obrazu „Wizualizacja AI”; mieszane zdjęcia „Zdjęcie z elementami AI”; tylko ilustracje bez ustalonej techniki jako „Materiał ilustracyjny”. Użyj klasy `media-disclosure-badge` w pozycjonowanym kontenerze lub podpisu poniżej. Autentyczne zdjęcie bez generatywnego przekształcenia nie jest AI.
 3. Potwierdzone nowe opracowania AI dodaj do konkretnej listy identyfikatorów w `src/contentProvenance.ts` lub oznacz pojedynczą sekcję, nie cały tekst eksperta. Nie deklaruj recenzji ludzkiej bez poświadczenia. Etykieta widoczna przy tytule, także w statycznym prerenderingu.
 4. Gdy pojawi się eksport materiału, zachowaj etykietę na eksportowanej kopii. W syntetycznej prezentacji rezultatów klinicznych jawnie zaznacz, że to ilustracja, a nie rzeczywista pacjentka/wynik; nie przedstawiaj jako dowodu działania.
+
+- 01.01.2027: artykuł `art-wlokna-lojowe-czy-zaskorniki` — opracowanie redakcyjne z użyciem AI, oznaczenie przy tekście i data sprawdzenia źródeł. Bez nowych zdjęć zmian skórnych i bez deklaracji weryfikacji przez Katarzynę.
